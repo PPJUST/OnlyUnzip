@@ -60,7 +60,7 @@
           <property name="geometry">
            <rect>
             <x>0</x>
-            <y>-577</y>
+            <y>0</y>
             <width>206</width>
             <height>1007</height>
            </rect>
@@ -345,16 +345,16 @@
                    <item>
                     <widget class="QComboBox" name="comboBox_pw_position">
                      <property name="toolTip">
-                      <string>写入的位置，写入在最左端或者最右端</string>
+                      <string>写入的位置，写入在左端或者右端</string>
                      </property>
                      <item>
                       <property name="text">
-                       <string>最左端</string>
+                       <string>左端</string>
                       </property>
                      </item>
                      <item>
                       <property name="text">
-                       <string>最右端</string>
+                       <string>右端</string>
                       </property>
                      </item>
                     </widget>
@@ -508,7 +508,7 @@
                  </item>
                  <item>
                   <widget class="QWidget" name="widget_insert_char_to_filename_after_success" native="true">
-                   <layout class="QHBoxLayout" name="horizontalLayout_12">
+                   <layout class="QHBoxLayout" name="horizontalLayout_12" stretch="0,0,0,1">
                     <property name="spacing">
                      <number>3</number>
                     </property>
@@ -532,7 +532,18 @@
                      </widget>
                     </item>
                     <item>
-                     <widget class="QComboBox" name="comboBox_insert_char_to_filename_after_success_position"/>
+                     <widget class="QComboBox" name="comboBox_insert_char_to_filename_after_success_position">
+                      <item>
+                       <property name="text">
+                        <string>左端</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>右端</string>
+                       </property>
+                      </item>
+                     </widget>
                     </item>
                     <item>
                      <widget class="QLabel" name="label_10">
@@ -594,7 +605,7 @@
                  </item>
                  <item>
                   <widget class="QWidget" name="widget_insert_char_to_filename_after_failure" native="true">
-                   <layout class="QHBoxLayout" name="horizontalLayout_10">
+                   <layout class="QHBoxLayout" name="horizontalLayout_10" stretch="0,0,0,1">
                     <property name="spacing">
                      <number>3</number>
                     </property>
@@ -618,7 +629,18 @@
                      </widget>
                     </item>
                     <item>
-                     <widget class="QComboBox" name="comboBox_insert_char_to_filename_after_failure_position"/>
+                     <widget class="QComboBox" name="comboBox_insert_char_to_filename_after_failure_position">
+                      <item>
+                       <property name="text">
+                        <string>左端</string>
+                       </property>
+                      </item>
+                      <item>
+                       <property name="text">
+                        <string>右端</string>
+                       </property>
+                      </item>
+                     </widget>
                     </item>
                     <item>
                      <widget class="QLabel" name="label_13">

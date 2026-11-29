@@ -234,11 +234,11 @@ class Position:
 
     class Left:
         """左端"""
-        text = '最左端'
+        text = '左端'
 
     class Right:
         """右端"""
-        text = '最右端'
+        text = '右端'
 
 
 # 类型别名，仅用于类型标注

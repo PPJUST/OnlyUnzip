@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'page_settingUiwkYP.ui'
+## Form generated from reading UI file 'page_settingKiIyyK.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.11.3
+## Created by: Qt User Interface Compiler version 6.12.0
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -313,6 +313,8 @@ class Ui_Form(object):
         self.horizontalLayout_12.addWidget(self.label_11)
 
         self.comboBox_insert_char_to_filename_after_success_position = QComboBox(self.widget_insert_char_to_filename_after_success)
+        self.comboBox_insert_char_to_filename_after_success_position.addItem("")
+        self.comboBox_insert_char_to_filename_after_success_position.addItem("")
         self.comboBox_insert_char_to_filename_after_success_position.setObjectName(u"comboBox_insert_char_to_filename_after_success_position")
 
         self.horizontalLayout_12.addWidget(self.comboBox_insert_char_to_filename_after_success_position)
@@ -327,6 +329,7 @@ class Ui_Form(object):
 
         self.horizontalLayout_12.addWidget(self.lineEdit_insert_char_to_filename_after_success_char)
 
+        self.horizontalLayout_12.setStretch(3, 1)
 
         self.verticalLayout_10.addWidget(self.widget_insert_char_to_filename_after_success)
 
@@ -371,6 +374,8 @@ class Ui_Form(object):
         self.horizontalLayout_10.addWidget(self.label_12)
 
         self.comboBox_insert_char_to_filename_after_failure_position = QComboBox(self.widget_insert_char_to_filename_after_failure)
+        self.comboBox_insert_char_to_filename_after_failure_position.addItem("")
+        self.comboBox_insert_char_to_filename_after_failure_position.addItem("")
         self.comboBox_insert_char_to_filename_after_failure_position.setObjectName(u"comboBox_insert_char_to_filename_after_failure_position")
 
         self.horizontalLayout_10.addWidget(self.comboBox_insert_char_to_filename_after_failure_position)
@@ -385,6 +390,7 @@ class Ui_Form(object):
 
         self.horizontalLayout_10.addWidget(self.lineEdit_insert_char_to_filename_after_failure_char)
 
+        self.horizontalLayout_10.setStretch(3, 1)
 
         self.verticalLayout_11.addWidget(self.widget_insert_char_to_filename_after_failure)
 
@@ -636,11 +642,11 @@ class Ui_Form(object):
         self.lineEdit_right_word.setToolTip(QCoreApplication.translate("Form", u"\u5199\u5165\u6587\u4ef6\u540d\u65f6\u6dfb\u52a0\u5728\u53f3\u4fa7\u7684\u5b57\u7b26", None))
 #endif // QT_CONFIG(tooltip)
         self.label_5.setText(QCoreApplication.translate("Form", u"\u5bc6\u7801\u4f4d\u7f6e:", None))
-        self.comboBox_pw_position.setItemText(0, QCoreApplication.translate("Form", u"\u6700\u5de6\u7aef", None))
-        self.comboBox_pw_position.setItemText(1, QCoreApplication.translate("Form", u"\u6700\u53f3\u7aef", None))
+        self.comboBox_pw_position.setItemText(0, QCoreApplication.translate("Form", u"\u5de6\u7aef", None))
+        self.comboBox_pw_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))
 
 #if QT_CONFIG(tooltip)
-        self.comboBox_pw_position.setToolTip(QCoreApplication.translate("Form", u"\u5199\u5165\u7684\u4f4d\u7f6e\uff0c\u5199\u5165\u5728\u6700\u5de6\u7aef\u6216\u8005\u6700\u53f3\u7aef", None))
+        self.comboBox_pw_position.setToolTip(QCoreApplication.translate("Form", u"\u5199\u5165\u7684\u4f4d\u7f6e\uff0c\u5199\u5165\u5728\u5de6\u7aef\u6216\u8005\u53f3\u7aef", None))
 #endif // QT_CONFIG(tooltip)
         self.label_6.setText(QCoreApplication.translate("Form", u"\u6587\u4ef6\u540d\u9884\u89c8:", None))
         self.label_preview_filename.setText(QCoreApplication.translate("Form", u"\u6587\u4ef6\u540d\u793a\u4f8b", None))
@@ -666,11 +672,17 @@ class Ui_Form(object):
         self.checkBox_write_filename_e.setText(QCoreApplication.translate("Form", u"\u5c06\u5bc6\u7801\u5199\u5165\u6587\u4ef6\u540d", None))
         self.checkBox_insert_char_to_filename_after_success.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
         self.label_11.setText(QCoreApplication.translate("Form", u"\u5728", None))
+        self.comboBox_insert_char_to_filename_after_success_position.setItemText(0, QCoreApplication.translate("Form", u"\u5de6\u7aef", None))
+        self.comboBox_insert_char_to_filename_after_success_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))
+
         self.label_10.setText(QCoreApplication.translate("Form", u"\u6dfb\u52a0", None))
         self.checkBox_process_file_after_extract_failure.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u5931\u8d25\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
         self.checkBox_move_origin_file_after_failure.setText(QCoreApplication.translate("Form", u"\u79fb\u52a8\u5230\u6307\u5b9a\u8def\u5f84", None))
         self.checkBox_insert_char_to_filename_after_failure.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
         self.label_12.setText(QCoreApplication.translate("Form", u"\u5728", None))
+        self.comboBox_insert_char_to_filename_after_failure_position.setItemText(0, QCoreApplication.translate("Form", u"\u5de6\u7aef", None))
+        self.comboBox_insert_char_to_filename_after_failure_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))
+
         self.label_13.setText(QCoreApplication.translate("Form", u"\u6dfb\u52a0", None))
         self.label.setText(QCoreApplication.translate("Form", u"\u8986\u76d6\u6a21\u5f0f", None))
         self.comboBox_cover_file.setItemText(0, QCoreApplication.translate("Form", u"\u8986\u76d6\u91cd\u590d\u6587\u4ef6", None))
