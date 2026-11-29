@@ -106,7 +106,7 @@ class TemplateThread(WindowSignals, QThread):
         self.write_left_part_e = self.setting.get_write_filename_left_word()
         self.write_right_part_e = self.setting.get_write_filename_right_word()
         self.write_position_e = self.setting.get_write_filename_position()
-        self.is_insert_char_after_success = self.setting.get_write_filename_after_extract_success_is_enable()
+        self.is_insert_char_after_success = self.setting.get_insert_char_to_filename_after_success_is_enable()
         self.char_insert_after_success = self.setting.get_insert_char_to_filename_after_success_char()
         self.position_insert_char_after_success = self.setting.get_insert_char_to_filename_after_success_position()
         self.process_file_after_extract_failure = self.setting.get_process_file_after_extract_failure_is_enable()
@@ -115,6 +115,57 @@ class TemplateThread(WindowSignals, QThread):
         self.is_insert_char_after_failure = self.setting.get_insert_char_to_filename_after_failure_is_enable()
         self.char_insert_after_failure = self.setting.get_insert_char_to_filename_after_failure_char()
         self.position_insert_char_after_failure = self.setting.get_insert_char_to_filename_after_failure_position()
+
+    def _write_to_filename(self, file_info: FileInfo, password: str):
+        """将密码写入文件名，位置和字符沿用测试模式的设置项"""
+        # 如果密码为虚拟密码，则不进行写入
+        if password == function_7zip.FAKE_PASSWORD:
+            return
+        # 组合密码部分
+        position = self.write_position_t
+        left_part = self.write_left_part_t
+        right_part = self.write_right_part_t
+        if isinstance(position, Position.Left) and not right_part:  # 防止密码与文件名之间没有间隔符号
+            right_part = ' '
+        elif isinstance(position, Position.Right) and not left_part:
+            left_part = ' '
+        pw_part = f'{left_part}{password}{right_part}'
+
+        # 需要重命名的文件列表（写入文件名时，如果是分卷压缩文件组，则写入组中所有的文件）
+        if file_info.related_files:
+            files_need_to_change = list(file_info.related_files)
+        else:
+            files_need_to_change = [file_info.filepath]
+
+        # 执行重命名
+        for file in files_need_to_change:
+            if not os.path.exists(file):
+                continue
+
+            dirpath = os.path.dirname(file)
+            filename = os.path.basename(file)
+            filetitle = lzytools_archive.get_filetitle(filename)
+            extension = filename.replace(filetitle, '', 1)
+            # 组合新的文件名
+            if isinstance(position, Position.Left):
+                new_filename = f'{pw_part}{filetitle}{extension}'
+            elif isinstance(position, Position.Right):
+                new_filename = f'{filetitle}{pw_part}{extension}'
+            else:
+                raise Exception('位置参数错误')
+
+            if new_filename == filename:
+                continue
+            new_filepath = os.path.join(dirpath, new_filename)
+            if os.path.exists(new_filepath):
+                filetitle_new, extension_new = os.path.splitext(new_filename)
+                new_filename = lzytools.file.create_nodup_filename_standard_digital_suffix(
+                    filetitle=filetitle_new,
+                    check_dirpath=dirpath,
+                    filename_extension=extension_new
+                )
+                new_filepath = os.path.join(dirpath, new_filename)
+            os.rename(file, new_filepath)
 
     def _run_command_l_with_fake_password(self, file: str):
         """使用虚拟密码进行 l 指令测试，根据返回结果决定后续指令的使用
@@ -226,43 +277,6 @@ class ThreadTest(TemplateThread):
             final_result = fake_result
         return final_result
 
-    def _write_to_filename(self, file_info: FileInfo, password: str):
-        """将密码写入文件名"""
-        # 如果密码为虚拟密码，则不进行写入
-        if password == function_7zip.FAKE_PASSWORD:
-            return
-        # 组合密码部分
-        position = self.write_position_t
-        left_part = self.write_left_part_t
-        right_part = self.write_right_part_t
-        if isinstance(position, Position.Left) and not right_part:  # 防止密码与文件名之间没有间隔符号
-            right_part = ' '
-        elif isinstance(position, Position.Right) and not left_part:
-            left_part = ' '
-        pw_part = f'{left_part}{password}{right_part}'
-
-        # 需要重命名的文件列表（写入文件名时，如果是分卷压缩文件组，则写入组中所有的文件）
-        if file_info.related_files:
-            files_need_to_change = list(file_info.related_files)
-        else:
-            files_need_to_change = [file_info.filepath]
-
-        # 执行重命名
-        for file in files_need_to_change:
-            filename = os.path.basename(file)
-            filetitle = lzytools_archive.get_filetitle(filename)
-            extension = filename.replace(filetitle, '', 1)
-            # 组合新的文件名
-            if isinstance(position, Position.Left):
-                new_filename = f'{pw_part}{filetitle}{extension}'
-            elif isinstance(position, Position.Right):
-                new_filename = f'{filetitle}{pw_part}{extension}'
-            else:
-                raise Exception('位置参数错误')
-            # 重命名
-            new_filepath = os.path.join(os.path.dirname(file), new_filename)
-            os.rename(file, new_filepath)
-
 
 class ThreadExtract(TemplateThread):
     """解压子线程"""
@@ -312,22 +326,24 @@ class ThreadExtract(TemplateThread):
                         lzytools.file.delete(i, send_to_trash=True)
                 # 成功后移动到指定路径
                 if self.is_move_origin_file_after_success:
-                    pass  # todo
+                    self.move_origin_files(related_files, self.path_move_origin_file_after_success)
                 # 成功后将正确密码写入文件名
                 if self.is_write_password_to_filename_e:
-                    pass  # todo
+                    self._write_to_filename(file_info, extract_result.password)
                 # 成功后向文件名中添加指定文本
                 if self.is_insert_char_after_success:
-                    pass  # todo
+                    self.insert_char_to_filename(related_files, self.char_insert_after_success,
+                                                 self.position_insert_char_after_success)
 
             # 解压失败后的处理
             if self.process_file_after_extract_failure and not isinstance(extract_result, Result7zip.Success):
                 # 失败后移动到指定路径
                 if self.is_move_origin_file_after_failure:
-                    pass  # todo
+                    self.move_origin_files(related_files, self.path_move_origin_file_after_failure)
                 # 失败后向文件名中添加指定文本
                 if self.is_insert_char_after_failure:
-                    pass  # todo
+                    self.insert_char_to_filename(related_files, self.char_insert_after_failure,
+                                                 self.position_insert_char_after_failure)
 
             # 将结果写入文件信息类，并发送信号
             file_info.set_7zip_result(extract_result)
@@ -342,6 +358,54 @@ class ThreadExtract(TemplateThread):
 
         # 结束后发送结束信号
         self.SignalFinish.emit(self.fileinfo_task)
+
+    def insert_char_to_filename(self, files: list, char: str, position):
+        """向文件名添加指定文本，分卷压缩文件组会一起处理"""
+        if not char:
+            return
+
+        for file in files:
+            if not os.path.exists(file):
+                continue
+
+            dirpath = os.path.dirname(file)
+            filename = os.path.basename(file)
+            filetitle = lzytools_archive.get_filetitle(filename)
+            extension = filename.replace(filetitle, '', 1)
+            if isinstance(position, Position.Left):
+                new_filename = f'{char}{filetitle}{extension}'
+            elif isinstance(position, Position.Right):
+                new_filename = f'{filetitle}{char}{extension}'
+            else:
+                raise Exception('位置参数错误')
+
+            if new_filename == filename:
+                continue
+            new_filepath = os.path.join(dirpath, new_filename)
+            if os.path.exists(new_filepath):
+                filetitle_new, extension_new = os.path.splitext(new_filename)
+                new_filename = lzytools.file.create_nodup_filename_standard_digital_suffix(
+                    filetitle=filetitle_new,
+                    check_dirpath=dirpath,
+                    filename_extension=extension_new
+                )
+                new_filepath = os.path.join(dirpath, new_filename)
+            os.rename(file, new_filepath)
+
+    def move_origin_files(self, files: list, target_dirpath: str):
+        """将源文件移动到指定目录，分卷压缩文件组会一起移动"""
+        print('移动')
+        if not target_dirpath:
+            return
+
+        target_dirpath = os.path.normpath(target_dirpath)
+        if not os.path.exists(target_dirpath):
+            os.makedirs(target_dirpath, exist_ok=True)
+        if not os.path.isdir(target_dirpath):
+            return
+
+        files_need_move = [file for file in files if os.path.exists(file)]
+        function_file.move_file_to_folder(files_need_move, target_dirpath)
 
     def delete_empty_temp_folder(self, folder: str):
         """临时文件夹为空时才删除"""
