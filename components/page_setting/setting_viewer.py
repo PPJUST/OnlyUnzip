@@ -75,6 +75,18 @@ class SettingViewer(QWidget):
         for combo in [self.ui.comboBox_break_folder, self.ui.comboBox_pw_position, self.ui.comboBox_cover_file]:
             combo.installEventFilter(self)
 
+        # 同一父控件下的 radioButton 默认互斥（单选），这里额外支持再次点击已选项以取消选中（全不选）
+        self._toggle_radios = [
+            self.ui.radioButton_delete_origin,
+            self.ui.radioButton_move_origin_file_after_success,
+            self.ui.radioButton_write_filename_e,
+            self.ui.radioButton_insert_char_to_filename_after_success,
+            self.ui.radioButton_move_origin_file_after_failure,
+            self.ui.radioButton_insert_char_to_filename_after_failure,
+        ]
+        for radio in self._toggle_radios:
+            radio.installEventFilter(self)
+
     # region 通用方法
     def lock(self):
         """锁定全部设置项，禁止修改"""
@@ -289,11 +301,11 @@ class SettingViewer(QWidget):
 
     def set_setting_delete_file(self, is_enable: bool):
         """解压模式选项：解压成功后删除源文件"""
-        self.ui.checkBox_delete_origin.setChecked(is_enable)
+        self.ui.radioButton_delete_origin.setChecked(is_enable)
 
     def set_setting_is_move_origin_file_after_success(self, is_enable: bool):
         """解压模式选项：解压成功后移动源文件"""
-        self.ui.checkBox_move_origin_file_after_success.setChecked(is_enable)
+        self.ui.radioButton_move_origin_file_after_success.setChecked(is_enable)
         self._show_setting_move_origin_file_after_success(is_enable)
 
     def set_setting_path_move_origin_file_after_success(self, path: str):
@@ -306,11 +318,11 @@ class SettingViewer(QWidget):
 
     def set_setting_write_filename_e(self, is_enable: bool):
         """解压模式选项：解压成功后是否将密码写入源文件的文件名"""
-        self.ui.checkBox_write_filename_e.setChecked(is_enable)
+        self.ui.radioButton_write_filename_e.setChecked(is_enable)
 
     def set_setting_is_insert_char_to_filename_after_success(self, is_enable: bool):
         """解压模式选项：解压成功后向文件名中添加指定文本"""
-        self.ui.checkBox_insert_char_to_filename_after_success.setChecked(is_enable)
+        self.ui.radioButton_insert_char_to_filename_after_success.setChecked(is_enable)
         self._show_setting_insert_char_to_filename_after_success(is_enable)
 
     def set_setting_position_insert_char_to_filename_after_success(self, option: str):
@@ -336,7 +348,7 @@ class SettingViewer(QWidget):
 
     def set_setting_is_move_origin_file_after_failure(self, is_enable: bool):
         """解压模式选项：解压失败后移动源文件"""
-        self.ui.checkBox_move_origin_file_after_failure.setChecked(is_enable)
+        self.ui.radioButton_move_origin_file_after_failure.setChecked(is_enable)
         self._show_setting_move_origin_file_after_failure(is_enable)
 
     def set_setting_path_move_origin_file_after_failure(self, path: str):
@@ -349,7 +361,7 @@ class SettingViewer(QWidget):
 
     def set_setting_is_insert_char_to_filename_after_failure(self, is_enable: bool):
         """解压模式选项：解压失败后向文件名中添加指定文本"""
-        self.ui.checkBox_insert_char_to_filename_after_failure.setChecked(is_enable)
+        self.ui.radioButton_insert_char_to_filename_after_failure.setChecked(is_enable)
         self._show_setting_insert_char_to_filename_after_failure(is_enable)
 
     def set_setting_position_insert_char_to_filename_after_failure(self, option: str):
@@ -459,14 +471,15 @@ class SettingViewer(QWidget):
              self.ChangeProcessFileAfterExtractSuccess.emit),
             (self.ui.checkBox_process_file_after_extract_success.stateChanged,
              self._show_setting_process_file_after_extract_success),
-            (self.ui.checkBox_delete_origin.stateChanged, self.ChangeDeleteFile.emit),
-            (self.ui.checkBox_move_origin_file_after_success.stateChanged, self.ChangeMoveOriginFileAfterSuccess.emit),
-            (self.ui.checkBox_move_origin_file_after_success.stateChanged,
+            (self.ui.radioButton_delete_origin.toggled, self.ChangeDeleteFile.emit),
+            (self.ui.radioButton_move_origin_file_after_success.toggled,
+             self.ChangeMoveOriginFileAfterSuccess.emit),
+            (self.ui.radioButton_move_origin_file_after_success.toggled,
              self._show_setting_move_origin_file_after_success),
-            (self.ui.checkBox_write_filename_e.stateChanged, self.ChangeWriteFilenameE.emit),
-            (self.ui.checkBox_insert_char_to_filename_after_success.stateChanged,
+            (self.ui.radioButton_write_filename_e.toggled, self.ChangeWriteFilenameE.emit),
+            (self.ui.radioButton_insert_char_to_filename_after_success.toggled,
              self.ChangeInsertCharToFilenameAfterSuccess.emit),
-            (self.ui.checkBox_insert_char_to_filename_after_success.stateChanged,
+            (self.ui.radioButton_insert_char_to_filename_after_success.toggled,
              self._show_setting_insert_char_to_filename_after_success),
             (self.ui.comboBox_insert_char_to_filename_after_success_position.currentTextChanged,
              self.ChangeInsertCharToFilenameAfterSuccessPosition.emit),
@@ -477,12 +490,13 @@ class SettingViewer(QWidget):
              self.ChangeProcessFileAfterExtractFailure.emit),
             (self.ui.checkBox_process_file_after_extract_failure.stateChanged,
              self._show_setting_process_file_after_extract_failure),
-            (self.ui.checkBox_move_origin_file_after_failure.stateChanged, self.ChangeMoveOriginFileAfterFailure.emit),
-            (self.ui.checkBox_move_origin_file_after_failure.stateChanged,
+            (self.ui.radioButton_move_origin_file_after_failure.toggled,
+             self.ChangeMoveOriginFileAfterFailure.emit),
+            (self.ui.radioButton_move_origin_file_after_failure.toggled,
              self._show_setting_move_origin_file_after_failure),
-            (self.ui.checkBox_insert_char_to_filename_after_failure.stateChanged,
+            (self.ui.radioButton_insert_char_to_filename_after_failure.toggled,
              self.ChangeInsertCharToFilenameAfterFailure.emit),
-            (self.ui.checkBox_insert_char_to_filename_after_failure.stateChanged,
+            (self.ui.radioButton_insert_char_to_filename_after_failure.toggled,
              self._show_setting_insert_char_to_filename_after_failure),
             (self.ui.comboBox_insert_char_to_filename_after_failure_position.currentTextChanged,
              self.ChangeInsertCharToFilenameAfterFailurePosition.emit),
@@ -567,6 +581,13 @@ class SettingViewer(QWidget):
         ]
         if event.type() == QEvent.Wheel and obj in wheel_filtered_combos:
             return True
+        # 单选按钮：再次点击已选中的按钮时取消选中（全不选）
+        if event.type() == QEvent.MouseButtonPress and obj in self._toggle_radios:
+            if obj.isChecked():
+                obj.setAutoExclusive(False)
+                obj.setChecked(False)
+                obj.setAutoExclusive(True)
+                return True
         return super().eventFilter(obj, event)
     # endregion
 

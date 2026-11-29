@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'page_settingKiIyyK.ui'
+## Form generated from reading UI file 'page_settingDyCCmn.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.12.0
 ##
@@ -43,7 +43,7 @@ class Ui_Form(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 206, 1007))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, -79, 206, 1007))
         self.verticalLayout_2 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_2.setSpacing(3)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
@@ -276,30 +276,30 @@ class Ui_Form(object):
         self.verticalLayout_10.setSpacing(3)
         self.verticalLayout_10.setObjectName(u"verticalLayout_10")
         self.verticalLayout_10.setContentsMargins(20, 0, 0, 0)
-        self.checkBox_delete_origin = QCheckBox(self.widget_process_file_after_extract_success)
-        self.checkBox_delete_origin.setObjectName(u"checkBox_delete_origin")
+        self.radioButton_delete_origin = QRadioButton(self.widget_process_file_after_extract_success)
+        self.radioButton_delete_origin.setObjectName(u"radioButton_delete_origin")
 
-        self.verticalLayout_10.addWidget(self.checkBox_delete_origin)
+        self.verticalLayout_10.addWidget(self.radioButton_delete_origin)
 
-        self.checkBox_move_origin_file_after_success = QCheckBox(self.widget_process_file_after_extract_success)
-        self.checkBox_move_origin_file_after_success.setObjectName(u"checkBox_move_origin_file_after_success")
+        self.radioButton_move_origin_file_after_success = QRadioButton(self.widget_process_file_after_extract_success)
+        self.radioButton_move_origin_file_after_success.setObjectName(u"radioButton_move_origin_file_after_success")
 
-        self.verticalLayout_10.addWidget(self.checkBox_move_origin_file_after_success)
+        self.verticalLayout_10.addWidget(self.radioButton_move_origin_file_after_success)
 
         self.lineEdit_move_origin_file_after_success = QLineEdit(self.widget_process_file_after_extract_success)
         self.lineEdit_move_origin_file_after_success.setObjectName(u"lineEdit_move_origin_file_after_success")
 
         self.verticalLayout_10.addWidget(self.lineEdit_move_origin_file_after_success)
 
-        self.checkBox_write_filename_e = QCheckBox(self.widget_process_file_after_extract_success)
-        self.checkBox_write_filename_e.setObjectName(u"checkBox_write_filename_e")
+        self.radioButton_write_filename_e = QRadioButton(self.widget_process_file_after_extract_success)
+        self.radioButton_write_filename_e.setObjectName(u"radioButton_write_filename_e")
 
-        self.verticalLayout_10.addWidget(self.checkBox_write_filename_e)
+        self.verticalLayout_10.addWidget(self.radioButton_write_filename_e)
 
-        self.checkBox_insert_char_to_filename_after_success = QCheckBox(self.widget_process_file_after_extract_success)
-        self.checkBox_insert_char_to_filename_after_success.setObjectName(u"checkBox_insert_char_to_filename_after_success")
+        self.radioButton_insert_char_to_filename_after_success = QRadioButton(self.widget_process_file_after_extract_success)
+        self.radioButton_insert_char_to_filename_after_success.setObjectName(u"radioButton_insert_char_to_filename_after_success")
 
-        self.verticalLayout_10.addWidget(self.checkBox_insert_char_to_filename_after_success)
+        self.verticalLayout_10.addWidget(self.radioButton_insert_char_to_filename_after_success)
 
         self.widget_insert_char_to_filename_after_success = QWidget(self.widget_process_file_after_extract_success)
         self.widget_insert_char_to_filename_after_success.setObjectName(u"widget_insert_char_to_filename_after_success")
@@ -347,20 +347,20 @@ class Ui_Form(object):
         self.verticalLayout_11.setSpacing(3)
         self.verticalLayout_11.setObjectName(u"verticalLayout_11")
         self.verticalLayout_11.setContentsMargins(20, 0, 0, 0)
-        self.checkBox_move_origin_file_after_failure = QCheckBox(self.widget_process_file_after_extract_failure)
-        self.checkBox_move_origin_file_after_failure.setObjectName(u"checkBox_move_origin_file_after_failure")
+        self.radioButton_move_origin_file_after_failure = QRadioButton(self.widget_process_file_after_extract_failure)
+        self.radioButton_move_origin_file_after_failure.setObjectName(u"radioButton_move_origin_file_after_failure")
 
-        self.verticalLayout_11.addWidget(self.checkBox_move_origin_file_after_failure)
+        self.verticalLayout_11.addWidget(self.radioButton_move_origin_file_after_failure)
 
         self.lineEdit_move_origin_file_after_failure = QLineEdit(self.widget_process_file_after_extract_failure)
         self.lineEdit_move_origin_file_after_failure.setObjectName(u"lineEdit_move_origin_file_after_failure")
 
         self.verticalLayout_11.addWidget(self.lineEdit_move_origin_file_after_failure)
 
-        self.checkBox_insert_char_to_filename_after_failure = QCheckBox(self.widget_process_file_after_extract_failure)
-        self.checkBox_insert_char_to_filename_after_failure.setObjectName(u"checkBox_insert_char_to_filename_after_failure")
+        self.radioButton_insert_char_to_filename_after_failure = QRadioButton(self.widget_process_file_after_extract_failure)
+        self.radioButton_insert_char_to_filename_after_failure.setObjectName(u"radioButton_insert_char_to_filename_after_failure")
 
-        self.verticalLayout_11.addWidget(self.checkBox_insert_char_to_filename_after_failure)
+        self.verticalLayout_11.addWidget(self.radioButton_insert_char_to_filename_after_failure)
 
         self.widget_insert_char_to_filename_after_failure = QWidget(self.widget_process_file_after_extract_failure)
         self.widget_insert_char_to_filename_after_failure.setObjectName(u"widget_insert_char_to_filename_after_failure")
@@ -667,18 +667,18 @@ class Ui_Form(object):
 #endif // QT_CONFIG(tooltip)
         self.checkBox_recursive_extract.setText(QCoreApplication.translate("Form", u"\u9012\u5f52\u89e3\u538b\u5d4c\u5957\u538b\u7f29\u5305", None))
         self.checkBox_process_file_after_extract_success.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u6210\u529f\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
-        self.checkBox_delete_origin.setText(QCoreApplication.translate("Form", u"\u5220\u9664\u6e90\u6587\u4ef6", None))
-        self.checkBox_move_origin_file_after_success.setText(QCoreApplication.translate("Form", u"\u79fb\u52a8\u5230\u6307\u5b9a\u8def\u5f84", None))
-        self.checkBox_write_filename_e.setText(QCoreApplication.translate("Form", u"\u5c06\u5bc6\u7801\u5199\u5165\u6587\u4ef6\u540d", None))
-        self.checkBox_insert_char_to_filename_after_success.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
+        self.radioButton_delete_origin.setText(QCoreApplication.translate("Form", u"\u5220\u9664\u6e90\u6587\u4ef6", None))
+        self.radioButton_move_origin_file_after_success.setText(QCoreApplication.translate("Form", u"\u79fb\u52a8\u5230\u6307\u5b9a\u8def\u5f84", None))
+        self.radioButton_write_filename_e.setText(QCoreApplication.translate("Form", u"\u5c06\u5bc6\u7801\u5199\u5165\u6587\u4ef6\u540d", None))
+        self.radioButton_insert_char_to_filename_after_success.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
         self.label_11.setText(QCoreApplication.translate("Form", u"\u5728", None))
         self.comboBox_insert_char_to_filename_after_success_position.setItemText(0, QCoreApplication.translate("Form", u"\u5de6\u7aef", None))
         self.comboBox_insert_char_to_filename_after_success_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))
 
         self.label_10.setText(QCoreApplication.translate("Form", u"\u6dfb\u52a0", None))
         self.checkBox_process_file_after_extract_failure.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u5931\u8d25\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
-        self.checkBox_move_origin_file_after_failure.setText(QCoreApplication.translate("Form", u"\u79fb\u52a8\u5230\u6307\u5b9a\u8def\u5f84", None))
-        self.checkBox_insert_char_to_filename_after_failure.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
+        self.radioButton_move_origin_file_after_failure.setText(QCoreApplication.translate("Form", u"\u79fb\u52a8\u5230\u6307\u5b9a\u8def\u5f84", None))
+        self.radioButton_insert_char_to_filename_after_failure.setText(QCoreApplication.translate("Form", u"\u5411\u6587\u4ef6\u540d\u4e2d\u6dfb\u52a0\u6307\u5b9a\u6587\u672c", None))
         self.label_12.setText(QCoreApplication.translate("Form", u"\u5728", None))
         self.comboBox_insert_char_to_filename_after_failure_position.setItemText(0, QCoreApplication.translate("Form", u"\u5de6\u7aef", None))
         self.comboBox_insert_char_to_filename_after_failure_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))

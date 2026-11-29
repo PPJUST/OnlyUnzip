@@ -60,7 +60,7 @@
           <property name="geometry">
            <rect>
             <x>0</x>
-            <y>0</y>
+            <y>-79</y>
             <width>206</width>
             <height>1007</height>
            </rect>
@@ -476,14 +476,14 @@
                   <number>0</number>
                  </property>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_delete_origin">
+                  <widget class="QRadioButton" name="radioButton_delete_origin">
                    <property name="text">
                     <string>删除源文件</string>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_move_origin_file_after_success">
+                  <widget class="QRadioButton" name="radioButton_move_origin_file_after_success">
                    <property name="text">
                     <string>移动到指定路径</string>
                    </property>
@@ -493,14 +493,14 @@
                   <widget class="QLineEdit" name="lineEdit_move_origin_file_after_success"/>
                  </item>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_write_filename_e">
+                  <widget class="QRadioButton" name="radioButton_write_filename_e">
                    <property name="text">
                     <string>将密码写入文件名</string>
                    </property>
                   </widget>
                  </item>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_insert_char_to_filename_after_success">
+                  <widget class="QRadioButton" name="radioButton_insert_char_to_filename_after_success">
                    <property name="text">
                     <string>向文件名中添加指定文本</string>
                    </property>
@@ -587,7 +587,7 @@
                   <number>0</number>
                  </property>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_move_origin_file_after_failure">
+                  <widget class="QRadioButton" name="radioButton_move_origin_file_after_failure">
                    <property name="text">
                     <string>移动到指定路径</string>
                    </property>
@@ -597,7 +597,7 @@
                   <widget class="QLineEdit" name="lineEdit_move_origin_file_after_failure"/>
                  </item>
                  <item>
-                  <widget class="QCheckBox" name="checkBox_insert_char_to_filename_after_failure">
+                  <widget class="QRadioButton" name="radioButton_insert_char_to_filename_after_failure">
                    <property name="text">
                     <string>向文件名中添加指定文本</string>
                    </property>
