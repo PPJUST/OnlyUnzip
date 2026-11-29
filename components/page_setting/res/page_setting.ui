@@ -60,7 +60,7 @@
           <property name="geometry">
            <rect>
             <x>0</x>
-            <y>-79</y>
+            <y>0</y>
             <width>206</width>
             <height>1007</height>
            </rect>
@@ -452,6 +452,9 @@
               </item>
               <item>
                <widget class="QCheckBox" name="checkBox_process_file_after_extract_success">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;处理解压成功的压缩文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="text">
                  <string>解压成功后的源文件操作</string>
                 </property>
@@ -477,6 +480,9 @@
                  </property>
                  <item>
                   <widget class="QRadioButton" name="radioButton_delete_origin">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压成功后，删除压缩文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>删除源文件</string>
                    </property>
@@ -484,6 +490,9 @@
                  </item>
                  <item>
                   <widget class="QRadioButton" name="radioButton_move_origin_file_after_success">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压成功后，将压缩文件移动到指定目录&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>移动到指定路径</string>
                    </property>
@@ -494,6 +503,9 @@
                  </item>
                  <item>
                   <widget class="QRadioButton" name="radioButton_write_filename_e">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压成功后，将密码写入文件名中&lt;/p&gt;&lt;p&gt;位置、字符等相关参数使用“测试模式”的设置项&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>将密码写入文件名</string>
                    </property>
@@ -501,6 +513,9 @@
                  </item>
                  <item>
                   <widget class="QRadioButton" name="radioButton_insert_char_to_filename_after_success">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压成功后，向压缩文件文件名中插入指定的字符&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>向文件名中添加指定文本</string>
                    </property>
@@ -563,6 +578,9 @@
               </item>
               <item>
                <widget class="QCheckBox" name="checkBox_process_file_after_extract_failure">
+                <property name="toolTip">
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;处理解压失败的压缩文件&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                </property>
                 <property name="text">
                  <string>解压失败后的源文件操作</string>
                 </property>
@@ -588,6 +606,9 @@
                  </property>
                  <item>
                   <widget class="QRadioButton" name="radioButton_move_origin_file_after_failure">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压失败后，将压缩文件移动到指定目录&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>移动到指定路径</string>
                    </property>
@@ -598,6 +619,9 @@
                  </item>
                  <item>
                   <widget class="QRadioButton" name="radioButton_insert_char_to_filename_after_failure">
+                   <property name="toolTip">
+                    <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;解压失败后，向压缩文件文件名中插入指定的字符&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                   </property>
                    <property name="text">
                     <string>向文件名中添加指定文本</string>
                    </property>
@@ -945,7 +969,7 @@
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="buttonGroup"/>
   <buttongroup name="buttonGroup_2"/>
+  <buttongroup name="buttonGroup"/>
  </buttongroups>
 </ui>
