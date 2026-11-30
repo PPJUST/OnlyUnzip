@@ -272,6 +272,7 @@ class WindowPresenter:
     def update_extract_progress(self, progress: int):
         """更新解压进度"""
         self.page_home.set_progress_extract(progress)
+        self.viewer.show_normal_progress(progress)
 
     def collect_result(self, results: FileInfoList):
         """收集结果，用于展示当前批次任务的结果情况"""

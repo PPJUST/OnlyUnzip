@@ -257,8 +257,22 @@ def _get_extract_error_type(output):
 
 
 def _read_process_line(process):
-    """读取7zip输出的一行，自动解码并容忍无效字节"""
-    return _decode_7zip_output(process.stdout.readline())
+    """读取7zip输出的一行，兼容回车、换行和回车换行三种分隔符。
+
+    7zip 用回车符原地刷新进度行，二进制管道按 readline()
+    只会按换行符切分，进度会一直积在缓冲区里直到进程结束。
+    这里逐字节读取并自行识别分隔符，保证进度可以实时送到界面。
+    """
+    data = bytearray()
+    while True:
+        char = process.stdout.read(1)
+        if not char:
+            return _decode_7zip_output(bytes(data))
+        if char in (b'\r', b'\n'):
+            if not data and char == b'\n':
+                continue
+            return _decode_7zip_output(bytes(data))
+        data.extend(char)
 
 
 def _send_progress(queue_sender, output):
