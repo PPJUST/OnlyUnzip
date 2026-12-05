@@ -4,8 +4,8 @@ from PySide6.QtWidgets import QApplication, QWidget
 from components.page_about.res.ui_about import Ui_Form
 
 # 版本信息，与 更新日志.txt 中的最后一条保持一致
-VERSION = 'v2.2.1'
-BUILD_DATE = '2026.10.29'
+VERSION = 'v2.3.0'
+BUILD_DATE = '2026.12.05'
 
 # 项目主页和各下载地址
 PROJECT_URL = 'https://github.com/PPJUST/OnlyUnzip'
