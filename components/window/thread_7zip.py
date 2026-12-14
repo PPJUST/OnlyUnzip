@@ -68,8 +68,10 @@ class TemplateThread(WindowSignals, QThread):
         print('设置密码清单')
         self.passwords = passwords.copy()
 
-        if function_7zip.FAKE_PASSWORD not in self.passwords:
-            self.passwords.insert(0, function_7zip.FAKE_PASSWORD)
+        # 强制插入虚拟密码到列表首位
+        if function_7zip.FAKE_PASSWORD in self.passwords:
+            self.passwords.remove(function_7zip.FAKE_PASSWORD)
+        self.passwords.insert(0, function_7zip.FAKE_PASSWORD)
 
     def stop_task(self):
         """终止任务"""
@@ -188,6 +190,14 @@ class TemplateThread(WindowSignals, QThread):
             return test_result
         return False
 
+    def _insert_used_pw(self, password: str):
+        """插入本次使用过的密码到密码列表中"""
+        if password == function_7zip.FAKE_PASSWORD:
+            return
+        if password in self.passwords:
+            self.passwords.remove(password)
+        self.passwords.insert(1, password)
+
 
 class ThreadTest(TemplateThread):
     """测试子线程"""
@@ -215,6 +225,8 @@ class ThreadTest(TemplateThread):
 
             # 如果结果为成功，则进行进一步操作
             if isinstance(test_result, Result7zip.Success):
+                # 将本次使用过的密码插入到密码列表中
+                self._insert_used_pw(test_result.password)
                 # 是否将密码写入文件名
                 if self.is_write_filename_t:
                     right_password = test_result.password
@@ -224,6 +236,7 @@ class ThreadTest(TemplateThread):
             file_info.set_7zip_result(test_result)
             if isinstance(test_result, Result7zip.Success):
                 file_info.set_password(test_result.password)
+
             self.SignalResult.emit(file_info)
 
         # 结束后发送结束信号
@@ -348,6 +361,9 @@ class ThreadExtract(TemplateThread):
             if isinstance(extract_result, Result7zip.Success):
                 file_info.set_password(extract_result.password)
                 file_info.set_extract_path(extract_path)
+                # 将本次使用过的密码插入到密码列表中
+                self._insert_used_pw(extract_result.password)
+
             self.SignalResult.emit(file_info)
 
         # 结束后删除最后一个临时文件夹
