@@ -110,8 +110,6 @@ class SettingPresenter(QObject):
             (self.viewer.ChangeExtractModelSameFolder, self.model.set_model_extract_same_folder),
             (self.viewer.ChangeRecursiveExtract, self.model.set_recursive_extract_is_enable),
             # 解压成功后的源文件操作
-            (self.viewer.ChangeProcessFileAfterExtractSuccess,
-             self.model.set_process_file_after_extract_success_is_enable),
             (self.viewer.ChangeDeleteFile, self.model.set_delete_file_is_enable),
             (self.viewer.ChangeMoveOriginFileAfterSuccess, self.model.set_move_origin_file_after_success_is_enable),
             (self.viewer.ChangePathMoveOriginFileAfterSuccess, self.model.set_move_origin_file_after_success_path),
@@ -123,8 +121,6 @@ class SettingPresenter(QObject):
             (self.viewer.ChangeInsertCharToFilenameAfterSuccessChar,
              self.model.set_insert_char_to_filename_after_success_char),
             # 解压失败后的源文件操作
-            (self.viewer.ChangeProcessFileAfterExtractFailure,
-             self.model.set_process_file_after_extract_failure_is_enable),
             (self.viewer.ChangeMoveOriginFileAfterFailure, self.model.set_move_origin_file_after_failure_is_enable),
             (self.viewer.ChangePathMoveOriginFileAfterFailure, self.model.set_move_origin_file_after_failure_path),
             (self.viewer.ChangeInsertCharToFilenameAfterFailure,
@@ -212,8 +208,6 @@ class SettingPresenter(QObject):
         self.viewer.set_setting_recursive_extract(self.model.get_recursive_extract_is_enable())
 
     def _load_extract_success_settings(self):
-        self.viewer.set_setting_process_file_after_extract_success(
-            self.model.get_process_file_after_extract_success_is_enable())
         self.viewer.set_setting_delete_file(self.model.get_delete_file_is_enable())
 
         self.viewer.set_setting_is_move_origin_file_after_success(
@@ -231,9 +225,6 @@ class SettingPresenter(QObject):
             self.model.get_insert_char_to_filename_after_success_char())
 
     def _load_extract_failure_settings(self):
-        self.viewer.set_setting_process_file_after_extract_failure(
-            self.model.get_process_file_after_extract_failure_is_enable())
-
         self.viewer.set_setting_is_move_origin_file_after_failure(
             self.model.get_move_origin_file_after_failure_is_enable())
         self.viewer.set_setting_path_move_origin_file_after_failure(

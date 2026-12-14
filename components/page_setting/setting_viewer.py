@@ -32,7 +32,6 @@ class SettingViewer(QWidget):
     ChangeExtractModelDirect = Signal(bool, name="修改直接解压模式")
     ChangeExtractModelSameFolder = Signal(bool, name="修改同名目录解压模式")
     ChangeRecursiveExtract = Signal(bool, name="修改递归解压")
-    ChangeProcessFileAfterExtractSuccess = Signal(bool, name="修改解压成功后的源文件操作")
     ChangeDeleteFile = Signal(bool, name="修改解压成功后的源文件操作-删除文件")
     ChangeMoveOriginFileAfterSuccess = Signal(bool, name="修改解压成功后的源文件操作-移动到指定路径")
     ChangePathMoveOriginFileAfterSuccess = Signal(str, name="修改解压成功后的源文件操作-移动到的指定路径")
@@ -41,7 +40,6 @@ class SettingViewer(QWidget):
     ChangeInsertCharToFilenameAfterSuccessPosition = Signal(str,
                                                             name="修改解压成功后的源文件操作-向文件名中添加指定文本的位置")
     ChangeInsertCharToFilenameAfterSuccessChar = Signal(str, name="修改解压成功后的源文件操作-向文件名中添加的指定文本")
-    ChangeProcessFileAfterExtractFailure = Signal(bool, name="修改解压失败后的源文件操作")
     ChangeMoveOriginFileAfterFailure = Signal(bool, name="修改解压失败后的源文件操作-移动到指定路径")
     ChangePathMoveOriginFileAfterFailure = Signal(str, name="修改解压失败后的源文件操作-移动到的指定路径")
     ChangeInsertCharToFilenameAfterFailure = Signal(bool, name="修改解压失败后的源文件操作-向文件名中添加指定文本")
@@ -290,14 +288,9 @@ class SettingViewer(QWidget):
         """解压模式选项：完成解压任务后是否进行递归解压"""
         self.ui.checkBox_recursive_extract.setChecked(is_enable)
 
-    def set_setting_process_file_after_extract_success(self, is_enable: bool):
-        """解压模式选项：解压成功后是否进行源文件操作"""
-        self.ui.checkBox_process_file_after_extract_success.setChecked(is_enable)
-        self._show_setting_process_file_after_extract_success(is_enable)
 
-    def _show_setting_process_file_after_extract_success(self, is_show: bool):
-        """显示/隐藏解压成功后源文件操作选项"""
-        self.ui.widget_process_file_after_extract_success.setVisible(is_show)
+
+
 
     def set_setting_delete_file(self, is_enable: bool):
         """解压模式选项：解压成功后删除源文件"""
@@ -337,14 +330,8 @@ class SettingViewer(QWidget):
         """显示/隐藏解压成功后向文件名中添加指定文本的区域"""
         self.ui.widget_insert_char_to_filename_after_success.setVisible(is_show)
 
-    def set_setting_process_file_after_extract_failure(self, is_enable: bool):
-        """解压模式选项：解压失败后是否进行源文件操作"""
-        self.ui.checkBox_process_file_after_extract_failure.setChecked(is_enable)
-        self._show_setting_process_file_after_extract_failure(is_enable)
 
-    def _show_setting_process_file_after_extract_failure(self, is_show: bool):
-        """显示/隐藏解压失败后源文件操作选项"""
-        self.ui.widget_process_file_after_extract_failure.setVisible(is_show)
+
 
     def set_setting_is_move_origin_file_after_failure(self, is_enable: bool):
         """解压模式选项：解压失败后移动源文件"""
@@ -467,10 +454,6 @@ class SettingViewer(QWidget):
             (self.ui.radioButton_mode2_extract_same_folder.clicked, self._change_extract_model),
             (self.ui.checkBox_recursive_extract.stateChanged, self.ChangeRecursiveExtract.emit),
             # 解压成功后的源文件操作
-            (self.ui.checkBox_process_file_after_extract_success.stateChanged,
-             self.ChangeProcessFileAfterExtractSuccess.emit),
-            (self.ui.checkBox_process_file_after_extract_success.stateChanged,
-             self._show_setting_process_file_after_extract_success),
             (self.ui.radioButton_delete_origin.toggled, self.ChangeDeleteFile.emit),
             (self.ui.radioButton_move_origin_file_after_success.toggled,
              self.ChangeMoveOriginFileAfterSuccess.emit),
@@ -488,10 +471,6 @@ class SettingViewer(QWidget):
             (self.ui.lineEdit_insert_char_to_filename_after_success_char.textChanged,
              self.ChangeInsertCharToFilenameAfterSuccessChar.emit),
             # 解压失败后的源文件操作
-            (self.ui.checkBox_process_file_after_extract_failure.stateChanged,
-             self.ChangeProcessFileAfterExtractFailure.emit),
-            (self.ui.checkBox_process_file_after_extract_failure.stateChanged,
-             self._show_setting_process_file_after_extract_failure),
             (self.ui.radioButton_move_origin_file_after_failure.toggled,
              self.ChangeMoveOriginFileAfterFailure.emit),
             (self.ui.radioButton_move_origin_file_after_failure.toggled,

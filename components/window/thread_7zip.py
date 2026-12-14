@@ -40,7 +40,7 @@ class TemplateThread(WindowSignals, QThread):
         self.extract_model: TYPES_MODEL_EXTRACT = None  # 解压模式
         self.is_break_folder: bool = False  # 解压后是否解散结果文件夹
         self.break_folder_model: TYPES_MODEL_BREAK_FOLDER = None
-        self.process_file_after_extract_success: bool = False  # 解压成功后的处理
+        self.process_file_after_extract_success: bool = True  # 解压成功后的处理
         self.is_delete_file: bool = False  # 成功后删除源文件
         self.is_move_origin_file_after_success: bool = False  # 成功后移动到指定路径
         self.path_move_origin_file_after_success: str = ''
@@ -51,7 +51,7 @@ class TemplateThread(WindowSignals, QThread):
         self.is_insert_char_after_success: bool = False  # 成功后向文件名中添加指定文本
         self.char_insert_after_success: str = ''
         self.position_insert_char_after_success = Position.Left()
-        self.process_file_after_extract_failure: bool = False  # 解压失败后的处理
+        self.process_file_after_extract_failure: bool = True  # 解压失败后的处理
         self.is_move_origin_file_after_failure: bool = False  # 失败后移动到指定路径
         self.path_move_origin_file_after_failure: str = ''
         self.is_insert_char_after_failure: bool = False  # 失败后向文件名中添加指定文本
@@ -98,7 +98,6 @@ class TemplateThread(WindowSignals, QThread):
         self.extract_model = self.setting.get_model_extract()
         self.is_break_folder = self.setting.get_break_folder_is_enable()
         self.break_folder_model = self.setting.get_break_folder_model()
-        self.process_file_after_extract_success = self.setting.get_process_file_after_extract_success_is_enable()
         self.is_delete_file = self.setting.get_delete_file_is_enable()
         self.is_move_origin_file_after_success = self.setting.get_move_origin_file_after_success_is_enable()
         self.path_move_origin_file_after_success = self.setting.get_move_origin_file_after_success_path()
@@ -109,7 +108,6 @@ class TemplateThread(WindowSignals, QThread):
         self.is_insert_char_after_success = self.setting.get_insert_char_to_filename_after_success_is_enable()
         self.char_insert_after_success = self.setting.get_insert_char_to_filename_after_success_char()
         self.position_insert_char_after_success = self.setting.get_insert_char_to_filename_after_success_position()
-        self.process_file_after_extract_failure = self.setting.get_process_file_after_extract_failure_is_enable()
         self.is_move_origin_file_after_failure = self.setting.get_move_origin_file_after_failure_is_enable()
         self.path_move_origin_file_after_failure = self.setting.get_move_origin_file_after_failure_path()
         self.is_insert_char_after_failure = self.setting.get_insert_char_to_filename_after_failure_is_enable()

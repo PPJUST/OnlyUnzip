@@ -40,12 +40,10 @@ class ModelSetting:
         self._write_filename = _ChildSettingWriteFilename(self.config)
         self._model_extract = _ChildSettingModelExtract(self.config)
         self._recursive_extract = _ChildSettingRecursiveExtract(self.config)
-        self._process_file_after_extract_success = _ChildSettingProcessFileAfterExtractSuccess(self.config)
         self._delete_file = _ChildSettingDeleteFile(self.config)
         self._move_origin_file_after_success = _ChildSettingMoveOriginFileAfterSuccess(self.config)
         self._write_filename_after_extract_success = _ChildSettingWriteFilenameAfterExtractSuccess(self.config)
         self._insert_char_to_filename_after_success = _ChildSettingInsertCharToFilenameAfterSuccess(self.config)
-        self._process_file_after_extract_failure = _ChildSettingProcessFileAfterExtractFailure(self.config)
         self._move_origin_file_after_failure = _ChildSettingMoveOriginFileAfterFailure(self.config)
         self._insert_char_to_filename_after_failure = _ChildSettingInsertCharToFilenameAfterFailure(self.config)
         self._mode_cover_file = _ChildSettingModelCover(self.config)
@@ -171,12 +169,6 @@ class ModelSetting:
         self._recursive_extract.set(is_enable)
 
     # 解压成功后的文件处理
-    def get_process_file_after_extract_success_is_enable(self):
-        return self._process_file_after_extract_success.read()
-
-    def set_process_file_after_extract_success_is_enable(self, is_enable: bool):
-        self._process_file_after_extract_success.set(is_enable)
-
     def get_delete_file_is_enable(self):
         return self._delete_file.read()
 
@@ -223,12 +215,6 @@ class ModelSetting:
         self._insert_char_to_filename_after_success.set_char(char)
 
     # 解压失败后的文件处理
-    def get_process_file_after_extract_failure_is_enable(self):
-        return self._process_file_after_extract_failure.read()
-
-    def set_process_file_after_extract_failure_is_enable(self, is_enable: bool):
-        self._process_file_after_extract_failure.set(is_enable)
-
     def get_move_origin_file_after_failure_is_enable(self):
         return self._move_origin_file_after_failure.read_is_enable()
 
@@ -611,13 +597,6 @@ class _ChildSettingRecursiveExtract(_ModuleChildSettingSingleEnable):
         super().__init__(config, section='RecursiveExtract', key='is_enable', default_value=False)
 
 
-class _ChildSettingProcessFileAfterExtractSuccess(_ModuleChildSettingSingleEnable):
-    """设置项 解压成功后是否进行源文件操作"""
-
-    def __init__(self, config):
-        super().__init__(config, section='ProcessFileAfterExtractSuccess', key='is_enable', default_value=False)
-
-
 class _ChildSettingDeleteFile(_ModuleChildSettingSingleEnable):
     """设置项 是否删除源文件"""
 
@@ -692,13 +671,6 @@ class _ChildSettingInsertCharToFilenameAfterSuccess(_ModuleChildSetting):
 
     def set_position(self, value: Union[TYPES_POSITION, str]):
         self._set_model(self.section, self.key_position, value)
-
-
-class _ChildSettingProcessFileAfterExtractFailure(_ModuleChildSettingSingleEnable):
-    """设置项 解压失败后是否进行源文件操作"""
-
-    def __init__(self, config):
-        super().__init__(config, section='ProcessFileAfterExtractFailure', key='is_enable', default_value=False)
 
 
 class _ChildSettingMoveOriginFileAfterFailure(_ModuleChildSetting):
