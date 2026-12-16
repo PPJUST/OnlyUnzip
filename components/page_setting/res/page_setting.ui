@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>225</width>
-    <height>225</height>
+    <width>227</width>
+    <height>221</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -57,21 +57,29 @@
           <bool>true</bool>
          </property>
          <widget class="QWidget" name="scrollAreaWidgetContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>208</width>
+            <height>1005</height>
+           </rect>
+          </property>
           <layout class="QVBoxLayout" name="verticalLayout_2">
            <property name="spacing">
             <number>3</number>
            </property>
            <property name="leftMargin">
-            <number>0</number>
+            <number>3</number>
            </property>
            <property name="topMargin">
-            <number>0</number>
+            <number>3</number>
            </property>
            <property name="rightMargin">
-            <number>0</number>
+            <number>3</number>
            </property>
            <property name="bottomMargin">
-            <number>0</number>
+            <number>3</number>
            </property>
            <item>
             <widget class="QRadioButton" name="radioButton_mode1_test">
@@ -445,7 +453,7 @@
               <item>
                <widget class="QLabel" name="label_14">
                 <property name="text">
-                 <string>解压成功后的源文件操作</string>
+                 <string> 解压成功后的源文件操作</string>
                 </property>
                </widget>
               </item>
@@ -568,7 +576,7 @@
               <item>
                <widget class="QLabel" name="label_15">
                 <property name="text">
-                 <string>解压失败后的源文件操作</string>
+                 <string> 解压失败后的源文件操作</string>
                 </property>
                </widget>
               </item>

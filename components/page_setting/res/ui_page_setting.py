@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'page_settingjYDBLl.ui'
+## Form generated from reading UI file 'page_settingIhhpKD.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.1
+## Created by: Qt User Interface Compiler version 6.11.3
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -25,7 +25,7 @@ class Ui_Form(object):
     def setupUi(self, Form):
         if not Form.objectName():
             Form.setObjectName(u"Form")
-        Form.resize(225, 225)
+        Form.resize(227, 221)
         self.verticalLayout = QVBoxLayout(Form)
         self.verticalLayout.setSpacing(0)
         self.verticalLayout.setObjectName(u"verticalLayout")
@@ -43,10 +43,11 @@ class Ui_Form(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 208, 1005))
         self.verticalLayout_2 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_2.setSpacing(3)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
-        self.verticalLayout_2.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayout_2.setContentsMargins(3, 3, 3, 3)
         self.radioButton_mode1_test = QRadioButton(self.scrollAreaWidgetContents)
         self.buttonGroup = QButtonGroup(Form)
         self.buttonGroup.setObjectName(u"buttonGroup")
@@ -665,7 +666,7 @@ class Ui_Form(object):
         self.checkBox_recursive_extract.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u89e3\u538b\u5d4c\u5957\u7684\u538b\u7f29\u6587\u4ef6\uff0c\u76f4\u5230\u89e3\u538b\u7ed3\u679c\u4e2d\u4e0d\u5b58\u5728\u538b\u7f29\u6587\u4ef6\u3002</p><p>\u5b9e\u73b0\u65b9\u6cd5\uff1a\u5bf9\u89e3\u538b\u7684\u7ed3\u679c\u8fdb\u884c\u518d\u4e00\u6b21\u7684\u89e3\u538b\u3002</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.checkBox_recursive_extract.setText(QCoreApplication.translate("Form", u"\u9012\u5f52\u89e3\u538b\u5d4c\u5957\u538b\u7f29\u5305", None))
-        self.label_14.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u6210\u529f\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
+        self.label_14.setText(QCoreApplication.translate("Form", u" \u89e3\u538b\u6210\u529f\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
 #if QT_CONFIG(tooltip)
         self.radioButton_delete_origin.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u89e3\u538b\u6210\u529f\u540e\uff0c\u5220\u9664\u538b\u7f29\u6587\u4ef6</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
@@ -687,7 +688,7 @@ class Ui_Form(object):
         self.comboBox_insert_char_to_filename_after_success_position.setItemText(1, QCoreApplication.translate("Form", u"\u53f3\u7aef", None))
 
         self.label_10.setText(QCoreApplication.translate("Form", u"\u6dfb\u52a0", None))
-        self.label_15.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u5931\u8d25\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
+        self.label_15.setText(QCoreApplication.translate("Form", u" \u89e3\u538b\u5931\u8d25\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
 #if QT_CONFIG(tooltip)
         self.radioButton_move_origin_file_after_failure.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u89e3\u538b\u5931\u8d25\u540e\uff0c\u5c06\u538b\u7f29\u6587\u4ef6\u79fb\u52a8\u5230\u6307\u5b9a\u76ee\u5f55</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
