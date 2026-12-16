@@ -321,6 +321,8 @@ class ThreadExtract(TemplateThread):
             guess_temp_folder = function_7zip.get_temp_dirpath(part_extract_to)
             if self.last_temp_folder and self.last_temp_folder.lower() != guess_temp_folder.lower():
                 self.delete_empty_temp_folder(self.last_temp_folder)
+            else:
+                self.clear_empty_temp_folder(self.last_temp_folder)
             self.last_temp_folder = guess_temp_folder
 
             # 执行解压
@@ -422,9 +424,14 @@ class ThreadExtract(TemplateThread):
         function_file.move_file_to_folder(files_need_move, target_dirpath)
 
     def delete_empty_temp_folder(self, folder: str):
-        """临时文件夹为空时才删除"""
+        """删除临时文件夹（文件夹为空时）"""
         if folder and os.path.exists(folder) and not lzytools.file.get_size(folder):
             lzytools.file.delete(folder)
+
+    def clear_empty_temp_folder(self, folder: str):
+        """清空临时文件夹（文件夹为空时）"""
+        if folder and os.path.exists(folder) and not lzytools.file.get_size(folder):
+            lzytools.file.clear(folder)
 
     def extract_file(self, filepath: str, passwords: list):
         # 仅处理存在的文件
