@@ -64,7 +64,7 @@ class PasswordModel:
             stripped_pws = []
             for pw in pws:
                 stripped = pw.strip()
-                if stripped not in pws:
+                if stripped not in pws and stripped not in stripped_pws:
                     stripped_pws.append(stripped)
             pws = pws + stripped_pws
         else:

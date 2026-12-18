@@ -31,6 +31,9 @@ class HistoryPresenter:
 
     def filter_result(self, result_state: str, search_text: str):
         """过滤结果"""
+        # 每次筛选先清除上一次加载的缓存记录，避免重复累积
+        self.viewer.clear_cache_records()
+
         # 空文本为不过滤历史记录
         if not search_text:
             self.viewer.show_all_history()
@@ -60,4 +63,4 @@ class HistoryPresenter:
         """将本地缓存中匹配的记录添加到界面"""
         infos = self.model.search_cache(search_text)
         for info in infos:
-            self.viewer.add_record(info, CACHE_TEXT_COLOR)
+            self.viewer.add_record(info, CACHE_TEXT_COLOR, is_cache=True)

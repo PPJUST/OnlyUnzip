@@ -233,7 +233,7 @@ def read_passwords_from_files(files) -> list:
 def _read_passwords_from_txt(txt_file: str) -> list:
     """从 txt 文件中读取密码，每行视为一个密码。"""
     with open(txt_file, 'r', encoding='utf-8') as file:
-        return file.readlines()
+        return [i.strip("\n") for i in file.readlines()]
 
 
 def _read_passwords_from_pickle(pickle_file: str) -> list:

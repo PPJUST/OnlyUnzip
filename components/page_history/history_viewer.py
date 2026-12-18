@@ -12,6 +12,7 @@ from components.page_history.res.ui_page_history import Ui_Form
 
 PASSWORD_ROLE = Qt.UserRole
 FILE_INFO_ROLE = Qt.UserRole + 1
+IS_CACHE_ROLE = Qt.UserRole + 2  # 标记由本地缓存加载的记录（非本次会话的实时结果）
 
 
 class HistoryViewer(QWidget):
@@ -36,7 +37,7 @@ class HistoryViewer(QWidget):
         self.ui.toolButton_filter.clicked.connect(self.emit_signal)
 
     def add_record(self, record_text: str, color: Tuple[int, int, int], password: str = None,
-                   file_info: FileInfo = None):
+                   file_info: FileInfo = None, is_cache: bool = False):
         """添加记录"""
         item = QListWidgetItem()
         item.setText(record_text + '\n' + '-' * 20)
@@ -49,9 +50,18 @@ class HistoryViewer(QWidget):
             item.setData(PASSWORD_ROLE, password)
         if file_info:  # 文件信息用于右键打开路径、按结果类型筛选
             item.setData(FILE_INFO_ROLE, file_info)
+        if is_cache:  # 缓存记录打标记，便于筛选前统一清除
+            item.setData(IS_CACHE_ROLE, True)
 
         self.ui.listWidget_records.addItem(item)
         self.ui.listWidget_records.scrollToBottom()  # 滚动到底部
+
+    def clear_cache_records(self):
+        """清除所有缓存记录，避免重复筛选导致记录累积"""
+        list_widget = self.ui.listWidget_records
+        for i in range(list_widget.count() - 1, -1, -1):
+            if list_widget.item(i).data(IS_CACHE_ROLE):
+                list_widget.takeItem(i)
 
     def filter_history(self, result_class: list, search_text: str):
         """筛选历史记录

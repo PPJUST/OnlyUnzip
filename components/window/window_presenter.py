@@ -335,6 +335,8 @@ class WindowPresenter:
         self.page_password.reload()
         self.page_password.show_pw_count_info()
         self.open_password_manager()
+        # 删除后按当前筛选条件重算待删除清单，同步数量与预览，避免再次删除旧数据
+        self.page_password_manager.set_passwords_need_delete()
 
     def _page_changed(self):
         """切换页面后的操作"""
