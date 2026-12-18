@@ -109,9 +109,7 @@ def _move_inside_file_to_folder(origin_dirpath: str, target_dirpath: str) -> str
     try:
         _move_files(files, target_dirpath)
     except FileNotFoundError:
-        # Windows 会修剪 os.mkdir() 创建的文件夹名两端的空格和右端的点，
-        # 导致 shutil.move() 按原名找不到目标目录
-        # 2025.09.28 修复两端空格；2026.01.13 修复右端的点
+        # Windows 会修剪 os.mkdir() 创建的文件夹名两端的空格和右端的点，导致 shutil.move() 按原名找不到目标目录
         actual_target = _find_trimmed_target(target_dirpath)
         _move_files(files, actual_target)
 
