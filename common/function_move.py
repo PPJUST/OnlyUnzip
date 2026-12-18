@@ -151,8 +151,7 @@ def _find_trimmed_target(target_dirpath: str) -> str:
 
 def _get_available_dirname(dirpath: str, dirname: str) -> str:
     """返回文件夹内可用的新建文件夹名称。"""
-    # 2026.09.16 修复：一级目录中同时存在多个文件，且存在与压缩文件同名的文件夹时，
-    # 新建文件夹会与已有文件夹冲突，需先生成不重名的名称
+    # 一级目录中同时存在多个文件，且存在与压缩文件同名的文件夹时，新建文件夹会与已有文件夹冲突，需先生成不重名的名称
     filenames = os.listdir(dirpath)
     if len(filenames) >= 2 and dirname.lower() in filenames:
         return lzytools.file.create_nodup_filename_standard_digital_suffix(

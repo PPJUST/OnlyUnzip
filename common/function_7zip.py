@@ -163,7 +163,7 @@ def _process_7zip_with_run(command):
     print('调用7zip（run）：' + command)
     process = subprocess.run(command,
                              stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE,
+                             stderr=subprocess.STDOUT,
                              creationflags=subprocess.CREATE_NO_WINDOW,
                              shell=True)
     process.stdout = _decode_7zip_output(process.stdout)
@@ -344,9 +344,11 @@ def process_7zip_x(_7zip_path, file, password, cover_model, output_folder, filte
     command = _build_extract_command(_7zip_path, file, password, cover_model, output_folder, filter_rule)
 
     print('调用7zip（Popen）：' + command)
+    # stderr 合并到 stdout：下方只逐字节读取 stdout，若 stderr 单独成管道而无人读取，
+    # 7zip 写满该管道缓冲区后会阻塞，父进程又在等输出结束，形成死锁。
     process = subprocess.Popen(command,
                                stdout=subprocess.PIPE,
-                               stderr=subprocess.PIPE,
+                               stderr=subprocess.STDOUT,
                                creationflags=subprocess.CREATE_NO_WINDOW,
                                shell=True)
 
@@ -424,7 +426,7 @@ def _run_7zip_list(archive_path):
     command = [get_7zip_path(), 'l', archive_path, '-p' + FAKE_PASSWORD]
     process = subprocess.run(command,
                              stdout=subprocess.PIPE,
-                             stderr=subprocess.PIPE,
+                             stderr=subprocess.STDOUT,
                              creationflags=subprocess.CREATE_NO_WINDOW)
     process.stdout = _decode_7zip_output(process.stdout)
     process.stderr = _decode_7zip_output(process.stderr)

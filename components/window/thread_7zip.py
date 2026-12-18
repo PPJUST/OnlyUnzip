@@ -552,7 +552,8 @@ class ThreadExtract(TemplateThread):
         if isinstance(self.extract_model, ModelExtract.Smart):
             return function_move.move_to_smart(temp_folder, parent_folder, dirname_=filename_origin)
         if isinstance(self.extract_model, ModelExtract.SameFolder):
-            return function_move.move_to_same_dirname(temp_folder, parent_folder, dirname_=filename_origin)
+            _filename = lzytools_archive.get_filetitle(filename_origin)
+            return function_move.move_to_same_dirname(temp_folder, parent_folder, dirname_=_filename)
         if isinstance(self.extract_model, ModelExtract.Direct):
             return function_move.move_to_no_deal(temp_folder, parent_folder)
         return None
