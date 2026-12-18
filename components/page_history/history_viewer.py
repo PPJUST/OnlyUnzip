@@ -105,13 +105,15 @@ class HistoryViewer(QWidget):
     def _context_menu(self, pos):
         """右键菜单"""
         selected_item = self.ui.listWidget_records.currentItem()
-        if not selected_item or not selected_item.data(PASSWORD_ROLE):
+        file_info: FileInfo = selected_item.data(FILE_INFO_ROLE) if selected_item else None
+        if not file_info:
             return
 
-        file_info: FileInfo = selected_item.data(FILE_INFO_ROLE)
-        is_show_password = bool(file_info and file_info.password)
-        is_show_origin = bool(file_info and file_info.filepath and os.path.exists(file_info.filepath))
-        is_show_extract = bool(file_info and file_info.extract_path and os.path.exists(file_info.extract_path))
+        is_show_password = bool(selected_item.data(PASSWORD_ROLE))
+        is_show_origin = bool(file_info.filepath and os.path.exists(file_info.filepath))
+        is_show_extract = bool(file_info.extract_path and os.path.exists(file_info.extract_path))
+        if not (is_show_password or is_show_origin or is_show_extract):
+            return
 
         menu = QMenu()
         menu.adjustSize()
