@@ -148,7 +148,10 @@ class HistoryViewer(QWidget):
         """打开行项目中的解压结果路径"""
         file_info = self._get_selected_file_info()
         if file_info and file_info.extract_path:
-            os.startfile(file_info.extract_path)
+            if os.path.isfile(file_info.extract_path):
+                os.startfile(os.path.dirname(file_info.extract_path))
+            if os.path.isdir(file_info.extract_path):
+                os.startfile(file_info.extract_path)
 
     def _get_selected_file_info(self) -> FileInfo:
         """获取当前行项目中的文件信息"""
