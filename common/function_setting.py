@@ -74,9 +74,15 @@ def get_archive_model():
 
 
 def get_extract_output_folder():
-    """获取解压输出目录的设置值，未设置时返回空"""
+    """获取实际生效的解压输出目录：仅当"解压至指定目录"已启用且路径非空时返回，否则返回空。
+
+    与 ThreadExtract 中的判断（is_extract_to_folder and extract_output_path）保持一致，
+    避免设置被取消勾选后仍按旧路径检查临时文件夹。
+    """
     setting = _get_setting()
-    return setting.get_extract_output_folder_path()
+    if setting.get_extract_output_folder_is_enable() and setting.get_extract_output_folder_path():
+        return setting.get_extract_output_folder_path()
+    return ''
 
 
 def get_is_try_unknown_filetype():
