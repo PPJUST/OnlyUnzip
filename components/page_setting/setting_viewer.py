@@ -288,13 +288,20 @@ class SettingViewer(QWidget):
         """解压模式选项：完成解压任务后是否进行递归解压"""
         self.ui.checkBox_recursive_extract.setChecked(is_enable)
 
-
-
-
-
     def set_setting_delete_file(self, is_enable: bool):
         """解压模式选项：解压成功后删除源文件"""
         self.ui.radioButton_delete_origin.setChecked(is_enable)
+
+    def set_setting_delete_file_manual(self, is_enable: bool):
+        """解压模式选项：解压成功后删除源文件"""
+        if is_enable:
+            self.ui.radioButton_delete_origin.setChecked(True)
+        else:
+            # autoExclusive 的 radioButton 无法通过 setChecked(False) 取消勾选，
+            # 需临时关闭互斥（与 eventFilter 中的处理保持一致）
+            self.ui.radioButton_delete_origin.setAutoExclusive(False)
+            self.ui.radioButton_delete_origin.setChecked(False)
+            self.ui.radioButton_delete_origin.setAutoExclusive(True)
 
     def set_setting_is_move_origin_file_after_success(self, is_enable: bool):
         """解压模式选项：解压成功后移动源文件"""
@@ -329,9 +336,6 @@ class SettingViewer(QWidget):
     def _show_setting_insert_char_to_filename_after_success(self, is_show: bool):
         """显示/隐藏解压成功后向文件名中添加指定文本的区域"""
         self.ui.widget_insert_char_to_filename_after_success.setVisible(is_show)
-
-
-
 
     def set_setting_is_move_origin_file_after_failure(self, is_enable: bool):
         """解压模式选项：解压失败后移动源文件"""
@@ -427,16 +431,16 @@ class SettingViewer(QWidget):
             (self.ui.toolButton_choose_7zip_path.clicked, self._choose_7zip_path),
             (self.ui.toolButton_open.clicked, self._open_dirpath),
             # 压缩包处理模式
-            (self.ui.radioButton_mode1_extract.clicked, self._change_archive_model),
-            (self.ui.radioButton_mode1_test.clicked, self._change_archive_model),
+            (self.ui.radioButton_mode1_extract.toggled, self._change_archive_model),
+            (self.ui.radioButton_mode1_test.toggled, self._change_archive_model),
             # 文件预筛选模式
-            (self.ui.radioButton_pre_filter_mode_default.clicked, self._change_pre_filter_model),
-            (self.ui.radioButton_pre_filter_mode_black_list.clicked, self._change_pre_filter_model),
-            (self.ui.radioButton_pre_filter_mode_white_list.clicked, self._change_pre_filter_model),
+            (self.ui.radioButton_pre_filter_mode_default.toggled, self._change_pre_filter_model),
+            (self.ui.radioButton_pre_filter_mode_black_list.toggled, self._change_pre_filter_model),
+            (self.ui.radioButton_pre_filter_mode_white_list.toggled, self._change_pre_filter_model),
             (self.ui.textEdit_black_list.textChanged, self._change_black_list_rule),
             (self.ui.textEdit_white_list.textChanged, self._change_white_list_rule),
-            (self.ui.toolButton_open_black_list.clicked, self._open_black_list_page),
-            (self.ui.toolButton_open_white_list.clicked, self._open_white_list_page),
+            (self.ui.toolButton_open_black_list.toggled, self._open_black_list_page),
+            (self.ui.toolButton_open_white_list.toggled, self._open_white_list_page),
             (self.ui.pushButton_return_1.clicked, self._return_to_main_page),
             (self.ui.pushButton_return_2.clicked, self._return_to_main_page),
             # 通用选项
@@ -449,9 +453,9 @@ class SettingViewer(QWidget):
             (self.ui.lineEdit_right_word.textChanged, self.ChangeWriteFilenameRightPart.emit),
             (self.ui.comboBox_pw_position.currentTextChanged, self.ChangeWriteFilenamePosition.emit),
             # 解压模式
-            (self.ui.radioButton_mode2_smart_extract.clicked, self._change_extract_model),
-            (self.ui.radioButton_mode2_direct_extract.clicked, self._change_extract_model),
-            (self.ui.radioButton_mode2_extract_same_folder.clicked, self._change_extract_model),
+            (self.ui.radioButton_mode2_smart_extract.toggled, self._change_extract_model),
+            (self.ui.radioButton_mode2_direct_extract.toggled, self._change_extract_model),
+            (self.ui.radioButton_mode2_extract_same_folder.toggled, self._change_extract_model),
             (self.ui.checkBox_recursive_extract.stateChanged, self.ChangeRecursiveExtract.emit),
             # 解压成功后的源文件操作
             (self.ui.radioButton_delete_origin.toggled, self.ChangeDeleteFile.emit),

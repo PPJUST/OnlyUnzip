@@ -71,7 +71,7 @@ class SettingPresenter(QObject):
 
     def change_delete_file(self, is_enable: bool):
         """由主页快捷选项切换是否删除源文件"""
-        self.viewer.set_setting_delete_file(is_enable)
+        self.viewer.set_setting_delete_file_manual(is_enable)
 
     def change_top_window(self, is_enable: bool):
         """由主页快捷选项切换是否置顶窗口"""
