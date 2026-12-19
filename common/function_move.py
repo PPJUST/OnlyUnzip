@@ -72,6 +72,16 @@ def move_to_same_dirname(
         # 未指定名称时，取原文件夹的名称（剔除压缩文件后缀）
         dirname_ = lzytools_archive.get_filetitle(os.path.basename(dirpath))
 
+    # 先按原始名称判断压缩包内是否已有一层同名文件夹，再决定目标文件夹名称。
+    # 若先处理重名后缀，同名子文件夹便无法匹配，结果会多套一层目录。
+    inside = os.listdir(dirpath)
+    child_filepath = None
+    if len(inside) == 1:
+        candidate = os.path.normpath(os.path.join(dirpath, inside[0]))
+        # Windows 文件系统大小写不敏感，名称匹配也应忽略大小写
+        if os.path.isdir(candidate) and inside[0].lower() == dirname_.lower():
+            child_filepath = candidate
+
     # 检查目标目录中是否存在同名文件夹
     if lzytools.file.is_dup_filename(dirname_, target_dirpath):
         dirname_ = lzytools.file.create_nodup_filename_standard_digital_suffix(
@@ -80,14 +90,12 @@ def move_to_same_dirname(
         )
 
     dirpath_ = os.path.normpath(os.path.join(target_dirpath, dirname_))
-    os.mkdir(dirpath_)
 
-    # 原目录下只有一个同名子文件夹时，移动该子文件夹的内容，避免多套一层目录
-    inside = os.listdir(dirpath)
-    if len(inside) == 1 and inside[0] == dirname_:
-        child_filepath = os.path.normpath(os.path.join(dirpath, inside[0]))
+    # 压缩包内已有同名文件夹时，直接把它作为解压结果移出，避免多套一层目录
+    if child_filepath is not None:
         return _move_inside_file_to_folder(child_filepath, dirpath_)
 
+    os.mkdir(dirpath_)
     return _move_inside_file_to_folder(dirpath, dirpath_)
 
 
