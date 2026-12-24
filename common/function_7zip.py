@@ -10,7 +10,7 @@ FAKE_PASSWORD = 'FAKEPASSWORD'
 _CMD_PW_TEXT_FILE = 'cmd_pw.txt'
 _process_running = None
 
-_SPECIAL_PASSWORD_CHARS = ['*', ':', '<', '>', '?', '\\', '/', '|', '&', ';', '(', ')', '^', '%']
+_SPECIAL_PASSWORD_CHARS = ['*', ':', '<', '>', '?', '\\', '/', '|', '&', ';', '(', ')', '^', '%', '"']
 
 
 def _decode_7zip_output(data):
@@ -87,11 +87,6 @@ def delete_cmd_pw_file():
     return
 
 
-def _quote_path(path):
-    """为路径添加引号"""
-    return '"' + path + '"'
-
-
 def _clean_command(command):
     """清理命令列表中的空参数"""
     cleaned_command = []
@@ -102,70 +97,82 @@ def _clean_command(command):
 
 
 def _join_command(command):
-    """将命令列表组合为shell可执行的字符串"""
-    cleaned_command = _clean_command(command)
-    return ' '.join(cleaned_command)
+    """将命令列表组合为用于日志输出的字符串"""
+    return ' '.join(_clean_command(command))
 
 
 def _get_password_part(password):
-    """获取命令行中的密码参数"""
+    """获取命令行中的密码参数。
+
+    7zip 在 Windows 下会自行解析原始命令行，密码中的双引号无法通过
+    \\" 转义传给它，因此含双引号、特殊字符或空格的密码统一通过临时文件
+    与标准输入传递。
+    """
     if is_need_local_pw_file(password):
         create_cmd_pw_file(password)
-        return '-y<' + _CMD_PW_TEXT_FILE
+        return '-y'
     return '-p' + password
+
+
+def _open_password_stdin(password):
+    """密码通过临时文件传递时，打开该文件作为7zip的标准输入"""
+    if not is_need_local_pw_file(password):
+        return None
+    return open(_CMD_PW_TEXT_FILE, 'rb')
 
 
 def _get_inside_path_part(inside_path):
     """获取命令行中指定内部文件的参数"""
     if inside_path:
-        return _quote_path(inside_path)
+        return inside_path
     return ''
 
 
 def _build_check_command(mode, _7zip_path, file, password, inside_path):
     """构造l或t命令"""
     command = [
-        _quote_path(_7zip_path),
+        _7zip_path,
         mode,
-        _quote_path(file),
+        file,
         _get_password_part(password),
         _get_inside_path_part(inside_path)
     ]
-    return _join_command(command)
+    return _clean_command(command)
 
 
 def _build_extract_command(_7zip_path, file, password, cover_model, output_folder, filter_rule):
     """构造x命令"""
     command = [
-        _quote_path(_7zip_path),
+        _7zip_path,
         'x',
-        _quote_path(file),
+        file,
         '-bsp1',
         '-bse1',
         '-bso1',
         cover_model,
         _get_password_part(password),
-        _quote_path('-o' + output_folder)
+        '-o' + output_folder
     ]
 
     if filter_rule:
         for rule in filter_rule:
             command.append(rule)
 
-    return _join_command(command)
+    return _clean_command(command)
 
 
-def _process_7zip_with_run(command):
+def _process_7zip_with_run(command, stdin_file=None):
     """使用run调用7zip，直接返回结果"""
-    if isinstance(command, list):
-        command = _join_command(command)
+    if isinstance(command, str):
+        command = [command]
 
-    print('调用7zip（run）：' + command)
+    print('调用7zip（run）：' + _join_command(command))
     process = subprocess.run(command,
+                             stdin=stdin_file,
                              stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT,
                              creationflags=subprocess.CREATE_NO_WINDOW,
-                             shell=True)
+                             shell=False)
     process.stdout = _decode_7zip_output(process.stdout)
     process.stderr = _decode_7zip_output(process.stderr)
     delete_cmd_pw_file()
@@ -221,7 +228,12 @@ def _analyse_process_return(process):
 def _run_check_command(mode, _7zip_path, file, password, inside_path):
     """执行l或t命令并分析结果"""
     command = _build_check_command(mode, _7zip_path, file, password, inside_path)
-    process = _process_7zip_with_run(command)
+    stdin_file = _open_password_stdin(password)
+    try:
+        process = _process_7zip_with_run(command, stdin_file)
+    finally:
+        if stdin_file is not None:
+            stdin_file.close()
     result = _analyse_process_return(process)
 
     if isinstance(result, Result7zip.Success):
@@ -343,19 +355,25 @@ def process_7zip_x(_7zip_path, file, password, cover_model, output_folder, filte
     queue_sender = function_queue.get_sender()
     command = _build_extract_command(_7zip_path, file, password, cover_model, output_folder, filter_rule)
 
-    print('调用7zip（Popen）：' + command)
+    print('调用7zip（Popen）：' + _join_command(command))
+    stdin_file = _open_password_stdin(password)
     # stderr 合并到 stdout：下方只逐字节读取 stdout，若 stderr 单独成管道而无人读取，
     # 7zip 写满该管道缓冲区后会阻塞，父进程又在等输出结束，形成死锁。
-    process = subprocess.Popen(command,
-                               stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT,
-                               creationflags=subprocess.CREATE_NO_WINDOW,
-                               shell=True)
+    try:
+        process = subprocess.Popen(command,
+                                   stdin=stdin_file,
+                                   stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT,
+                                   creationflags=subprocess.CREATE_NO_WINDOW,
+                                   shell=False)
 
-    global _process_running
-    _process_running = process
+        global _process_running
+        _process_running = process
 
-    error_type, is_fake_success, last_output = _read_extract_output(process, queue_sender)
+        error_type, is_fake_success, last_output = _read_extract_output(process, queue_sender)
+    finally:
+        if stdin_file is not None:
+            stdin_file.close()
 
     delete_cmd_pw_file()
     print('识别的错误类型', error_type)
