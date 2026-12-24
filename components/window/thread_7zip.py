@@ -1,5 +1,6 @@
 import os
 import time
+import traceback
 
 import lzytools
 import lzytools_archive
@@ -198,6 +199,14 @@ class TemplateThread(WindowSignals, QThread):
             self.passwords.remove(password)
         self.passwords.insert(1, password)
 
+    def _handle_run_exception(self, file_info: FileInfo, error: Exception):
+        """处理子线程运行中的未捕获异常，记录错误结果并输出异常信息"""
+        traceback.print_exc()
+        if file_info is None:
+            return
+        file_info.set_7zip_result(Result7zip.UnknownError(f'{type(error).__name__}: {error}'))
+        self.SignalResult.emit(file_info)
+
 
 class ThreadTest(TemplateThread):
     """测试子线程"""
@@ -212,35 +221,41 @@ class ThreadTest(TemplateThread):
         self.SignalPwCount.emit(len(self.passwords))
         self.SignalTaskCount.emit(self.fileinfo_task.count())
 
-        for index, file_info in enumerate(self.fileinfo_task.get_file_infos(), start=1):
-            if self.is_stop_task:
-                break
+        current_file_info = None
+        try:
+            for index, file_info in enumerate(self.fileinfo_task.get_file_infos(), start=1):
+                if self.is_stop_task:
+                    break
 
-            self.SignalTaskIndex.emit(index)
-            file_info: FileInfo
-            file_first = file_info.filepath
-            self.SignalCurrentFile.emit(file_first)
-            print('当前处理的文件：', file_first)
-            test_result = self.test_file(file_first, self.passwords)
+                current_file_info = file_info
+                self.SignalTaskIndex.emit(index)
+                file_info: FileInfo
+                file_first = file_info.filepath
+                self.SignalCurrentFile.emit(file_first)
+                print('当前处理的文件：', file_first)
+                test_result = self.test_file(file_first, self.passwords)
 
-            # 如果结果为成功，则进行进一步操作
-            if isinstance(test_result, Result7zip.Success):
-                # 将本次使用过的密码插入到密码列表中
-                self._insert_used_pw(test_result.password)
-                # 是否将密码写入文件名
-                if self.is_write_filename_t:
-                    right_password = test_result.password
-                    self._write_to_filename(file_info, right_password)
+                # 如果结果为成功，则进行进一步操作
+                if isinstance(test_result, Result7zip.Success):
+                    # 将本次使用过的密码插入到密码列表中
+                    self._insert_used_pw(test_result.password)
+                    # 是否将密码写入文件名
+                    if self.is_write_filename_t:
+                        right_password = test_result.password
+                        self._write_to_filename(file_info, right_password)
 
-            # 将结果写入文件信息类，并发送信号
-            file_info.set_7zip_result(test_result)
-            if isinstance(test_result, Result7zip.Success):
-                file_info.set_password(test_result.password)
+                # 将结果写入文件信息类，并发送信号
+                file_info.set_7zip_result(test_result)
+                if isinstance(test_result, Result7zip.Success):
+                    file_info.set_password(test_result.password)
 
-            self.SignalResult.emit(file_info)
-
-        # 结束后发送结束信号
-        self.SignalFinish.emit(self.fileinfo_task)
+                self.SignalResult.emit(file_info)
+                current_file_info = None
+        except Exception as error:
+            self._handle_run_exception(current_file_info, error)
+        finally:
+            # 结束后发送结束信号，避免异常时界面停留在处理中
+            self.SignalFinish.emit(self.fileinfo_task)
 
     def test_passwords(self, filepath: str, passwords: list, command: str, inside_path: str):
         """用指定的 7zip 命令逐个测试密码，返回第一个非密码错误的结果"""
@@ -303,77 +318,84 @@ class ThreadExtract(TemplateThread):
         self.SignalPwCount.emit(len(self.passwords))
         self.SignalTaskCount.emit(self.fileinfo_task.count())
 
-        for index, file_info in enumerate(self.fileinfo_task.get_file_infos(), start=1):
-            if self.is_stop_task:
-                break
+        current_file_info = None
+        try:
+            for index, file_info in enumerate(self.fileinfo_task.get_file_infos(), start=1):
+                if self.is_stop_task:
+                    break
 
-            self.SignalTaskIndex.emit(index)
-            file_info: FileInfo
-            file_first = file_info.filepath
-            self.SignalCurrentFile.emit(file_first)
-            print('当前处理的文件：', file_first)
+                current_file_info = file_info
+                self.SignalTaskIndex.emit(index)
+                file_info: FileInfo
+                file_first = file_info.filepath
+                self.SignalCurrentFile.emit(file_first)
+                print('当前处理的文件：', file_first)
 
-            # 判断是否需要创建/删除临时文件夹
-            if self.is_extract_to_folder and self.extract_output_path:
-                part_extract_to = self.extract_output_path
-            else:
-                part_extract_to = os.path.dirname(file_first)
-            guess_temp_folder = function_7zip.get_temp_dirpath(part_extract_to)
-            if self.last_temp_folder and self.last_temp_folder.lower() != guess_temp_folder.lower():
+                # 判断是否需要创建/删除临时文件夹
+                if self.is_extract_to_folder and self.extract_output_path:
+                    part_extract_to = self.extract_output_path
+                else:
+                    part_extract_to = os.path.dirname(file_first)
+                guess_temp_folder = function_7zip.get_temp_dirpath(part_extract_to)
+                if self.last_temp_folder and self.last_temp_folder.lower() != guess_temp_folder.lower():
+                    self.delete_empty_temp_folder(self.last_temp_folder)
+                else:
+                    self.clear_empty_temp_folder(self.last_temp_folder)
+                self.last_temp_folder = guess_temp_folder
+
+                # 执行解压
+                extract_result, extract_path = self.extract_file(file_first, self.passwords)
+
+                # 根据选项处理源文件
+                file_info = self.fileinfo_task.get_file_info(file_first)
+                related_files = file_info.related_files
+                # 解压成功后的处理
+                if self.process_file_after_extract_success and isinstance(extract_result, Result7zip.Success):
+                    # 成功后删除源文件
+                    if self.is_delete_file:
+                        for i in related_files:
+                            lzytools.file.delete(i, send_to_trash=True)
+                    # 成功后移动到指定路径
+                    if self.is_move_origin_file_after_success:
+                        self.move_origin_files(related_files, self.path_move_origin_file_after_success)
+                    # 成功后将正确密码写入文件名
+                    if self.is_write_password_to_filename_e:
+                        self._write_to_filename(file_info, extract_result.password)
+                    # 成功后向文件名中添加指定文本
+                    if self.is_insert_char_after_success:
+                        self.insert_char_to_filename(related_files, self.char_insert_after_success,
+                                                     self.position_insert_char_after_success)
+
+                # 解压失败后的处理
+                if self.process_file_after_extract_failure and not isinstance(extract_result, Result7zip.Success):
+                    # 失败后移动到指定路径
+                    if self.is_move_origin_file_after_failure:
+                        self.move_origin_files(related_files, self.path_move_origin_file_after_failure)
+                    # 失败后向文件名中添加指定文本
+                    if self.is_insert_char_after_failure:
+                        self.insert_char_to_filename(related_files, self.char_insert_after_failure,
+                                                     self.position_insert_char_after_failure)
+
+                # 将结果写入文件信息类，并发送信号
+                file_info.set_7zip_result(extract_result)
+                if isinstance(extract_result, Result7zip.Success):
+                    file_info.set_password(extract_result.password)
+                    file_info.set_extract_path(extract_path)
+                    # 将本次使用过的密码插入到密码列表中
+                    self._insert_used_pw(extract_result.password)
+
+                self.SignalResult.emit(file_info)
+                current_file_info = None
+        except Exception as error:
+            self._handle_run_exception(current_file_info, error)
+        finally:
+            try:
+                # 结束后删除最后一个临时文件夹
                 self.delete_empty_temp_folder(self.last_temp_folder)
-            else:
-                self.clear_empty_temp_folder(self.last_temp_folder)
-            self.last_temp_folder = guess_temp_folder
-
-            # 执行解压
-            extract_result, extract_path = self.extract_file(file_first, self.passwords)
-
-            # 根据选项处理源文件
-            file_info = self.fileinfo_task.get_file_info(file_first)
-            related_files = file_info.related_files
-            # 解压成功后的处理
-            if self.process_file_after_extract_success and isinstance(extract_result, Result7zip.Success):
-                # 成功后删除源文件
-                if self.is_delete_file:
-                    for i in related_files:
-                        lzytools.file.delete(i, send_to_trash=True)
-                # 成功后移动到指定路径
-                if self.is_move_origin_file_after_success:
-                    self.move_origin_files(related_files, self.path_move_origin_file_after_success)
-                # 成功后将正确密码写入文件名
-                if self.is_write_password_to_filename_e:
-                    self._write_to_filename(file_info, extract_result.password)
-                # 成功后向文件名中添加指定文本
-                if self.is_insert_char_after_success:
-                    self.insert_char_to_filename(related_files, self.char_insert_after_success,
-                                                 self.position_insert_char_after_success)
-
-            # 解压失败后的处理
-            if self.process_file_after_extract_failure and not isinstance(extract_result, Result7zip.Success):
-                # 失败后移动到指定路径
-                if self.is_move_origin_file_after_failure:
-                    self.move_origin_files(related_files, self.path_move_origin_file_after_failure)
-                # 失败后向文件名中添加指定文本
-                if self.is_insert_char_after_failure:
-                    self.insert_char_to_filename(related_files, self.char_insert_after_failure,
-                                                 self.position_insert_char_after_failure)
-
-            # 将结果写入文件信息类，并发送信号
-            file_info.set_7zip_result(extract_result)
-            if isinstance(extract_result, Result7zip.Success):
-                file_info.set_password(extract_result.password)
-                file_info.set_extract_path(extract_path)
-                # 将本次使用过的密码插入到密码列表中
-                self._insert_used_pw(extract_result.password)
-
-            self.SignalResult.emit(file_info)
-
-        # 结束后删除最后一个临时文件夹
-        self.delete_empty_temp_folder(self.last_temp_folder)
-        self.last_temp_folder = ''
-
-        # 结束后发送结束信号
-        self.SignalFinish.emit(self.fileinfo_task)
+                self.last_temp_folder = ''
+            finally:
+                # 结束后发送结束信号，避免异常时界面停留在处理中
+                self.SignalFinish.emit(self.fileinfo_task)
 
     def insert_char_to_filename(self, files: list, char: str, position):
         """向文件名添加指定文本，分卷压缩文件组会一起处理"""
