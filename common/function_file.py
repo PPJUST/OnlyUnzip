@@ -5,6 +5,11 @@ from typing import Dict, List, Union
 import lzytools
 
 
+def _normalize_path_key(path: str) -> str:
+    """生成用于路径比较的标准化键（统一绝对路径与大小写）。"""
+    return os.path.normcase(os.path.abspath(os.path.normpath(path)))
+
+
 def move_file_to_folder(
         files_need_move: Union[str, List[str]],
         target_dirpath: str
@@ -20,9 +25,17 @@ def move_file_to_folder(
         files_need_move = [files_need_move]
 
     moved_files: Dict[str, str] = {}
+    target_key = _normalize_path_key(target_dirpath)
     for file in files_need_move:
         # 目标目录位于待移动路径内部时跳过，避免把父目录移动到自身内部
         if lzytools.file.is_subpath(file, target_dirpath):
+            continue
+
+        # 已位于目标目录内（含目标目录自身）时跳过，避免同目录移动被当成重名文件改名
+        source_key = _normalize_path_key(file)
+        source_parent_key = _normalize_path_key(
+            os.path.dirname(os.path.normpath(file)))
+        if source_key == target_key or source_parent_key == target_key:
             continue
 
         filename = os.path.basename(file)
