@@ -169,6 +169,15 @@ class Result7zip:
         color = [255, 215, 0]
         result_state = RESULT_STATE_SKIP
 
+    class NoFilesToProcess(_ResultBase):
+        """过滤规则排除了所有条目，没有文件可解压（7zip返回码仍为0）"""
+
+        return_code = 0
+        return_text = '无文件可解压'
+        _7zip_return = 'No files to process'
+        color = [255, 215, 0]
+        result_state = RESULT_STATE_SKIP
+
     class Warning(_ResultBase):
         """非致命错误，一般是文件被占用"""
 
@@ -287,6 +296,7 @@ TYPES_MODEL_7ZIP = Union[
 TYPES_RESULT_7ZIP = Union[
     Result7zip.Success,
     Result7zip.Skip,
+    Result7zip.NoFilesToProcess,
     Result7zip.Warning,
     Result7zip.WrongPassword,
     Result7zip.MissingVolume,
@@ -306,6 +316,7 @@ TYPES_POSITION = Union[
 CLASS_RESULT_7ZIP = [
     Result7zip.Success,
     Result7zip.Skip,
+    Result7zip.NoFilesToProcess,
     Result7zip.Warning,
     Result7zip.WrongPassword,
     Result7zip.MissingVolume,

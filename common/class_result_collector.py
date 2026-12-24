@@ -7,6 +7,7 @@ SUCCESS_NAME = '成功'
 RESULT_TYPES = [
     (Result7zip.Success, SUCCESS_NAME),
     (Result7zip.Skip, '跳过'),
+    (Result7zip.NoFilesToProcess, '无文件可解压'),
     (Result7zip.Warning, '文件占用'),
     (Result7zip.WrongPassword, '密码错误'),
     (Result7zip.MissingVolume, '缺失分卷'),

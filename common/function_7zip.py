@@ -264,7 +264,7 @@ def _get_extract_error_type(output):
     if re.search('Cannot open the file as', output):
         return Result7zip.WrongFiletype(), False, False
     if re.search('No files to process', output):
-        return Result7zip.UnknownError('No files to process'), True, True
+        return Result7zip.NoFilesToProcess(), True, True
     return None, False, False
 
 
