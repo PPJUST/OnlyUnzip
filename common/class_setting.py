@@ -453,7 +453,7 @@ class _ChildSettingModelArchive(_ModuleChildSettingModel):
             section='ModelArchive',
             key='model',
             models=[ModelArchive.Extract, ModelArchive.Test],
-            default_value=ModelArchive.Test(),
+            default_value=ModelArchive.Extract(),
         )
 
 
@@ -512,7 +512,7 @@ class _ChildSettingReadPasswordFromFilename(_ModuleChildSettingSingleEnable):
     """设置项 是否从文件名中读取密码"""
 
     def __init__(self, config):
-        super().__init__(config, section='ReadPasswordFromFilename', key='is_enable', default_value=False)
+        super().__init__(config, section='ReadPasswordFromFilename', key='is_enable', default_value=True)
 
 
 class _ChildSettingWriteFilename(_ModuleChildSetting):
