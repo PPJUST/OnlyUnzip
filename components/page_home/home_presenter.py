@@ -286,10 +286,10 @@ class HomePresenter(QObject):
         self._show_test_page()
 
     def set_info_skip(self):
-        """设置运行状态：跳过（没有需要处理的文件时）"""
+        """设置运行状态：跳过（没有需要处理的文件）"""
         self.set_icon_skip()
         self.model.stop_timing()
-        self.set_step_notice("没有需要处理的文件时")
+        self.set_step_notice("没有需要处理的文件")
 
     def set_info_exists_temp_folder(self, path: str = ''):
         """设置运行状态：终止（存在非空的临时解压文件夹）"""
