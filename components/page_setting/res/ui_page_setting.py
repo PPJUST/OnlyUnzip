@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'page_settingIhhpKD.ui'
+## Form generated from reading UI file 'page_settingTycstO.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.11.3
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -43,7 +43,6 @@ class Ui_Form(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 208, 1005))
         self.verticalLayout_2 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_2.setSpacing(3)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
@@ -264,6 +263,11 @@ class Ui_Form(object):
         self.checkBox_recursive_extract.setObjectName(u"checkBox_recursive_extract")
 
         self.verticalLayout_4.addWidget(self.checkBox_recursive_extract)
+
+        self.checkBox_keep_extracted_on_failure = QCheckBox(self.widget_extract)
+        self.checkBox_keep_extracted_on_failure.setObjectName(u"checkBox_keep_extracted_on_failure")
+
+        self.verticalLayout_4.addWidget(self.checkBox_keep_extracted_on_failure)
 
         self.label_14 = QLabel(self.widget_extract)
         self.label_14.setObjectName(u"label_14")
@@ -666,6 +670,10 @@ class Ui_Form(object):
         self.checkBox_recursive_extract.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u89e3\u538b\u5d4c\u5957\u7684\u538b\u7f29\u6587\u4ef6\uff0c\u76f4\u5230\u89e3\u538b\u7ed3\u679c\u4e2d\u4e0d\u5b58\u5728\u538b\u7f29\u6587\u4ef6\u3002</p><p>\u5b9e\u73b0\u65b9\u6cd5\uff1a\u5bf9\u89e3\u538b\u7684\u7ed3\u679c\u8fdb\u884c\u518d\u4e00\u6b21\u7684\u89e3\u538b\u3002</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.checkBox_recursive_extract.setText(QCoreApplication.translate("Form", u"\u9012\u5f52\u89e3\u538b\u5d4c\u5957\u538b\u7f29\u5305", None))
+#if QT_CONFIG(tooltip)
+        self.checkBox_keep_extracted_on_failure.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u5728\u89e3\u538b\u5931\u8d25\u65f6\uff0c\u4fdd\u7559\u5df2\u89e3\u538b\u51fa\u6765\u7684\u6587\u4ef6\uff08\u5373\u4f7f\u6587\u4ef6\u5df2\u635f\u574f\u6216\u7f3a\u5931\uff09\uff0c\u800c\u4e0d\u662f\u76f4\u63a5\u5220\u9664</p><p>\u6ce8\u610f\uff1a\u89e3\u538b\u6587\u4ef6\u4fdd\u5b58\u5728\u4ee5\u201c\u524d\u7f00\u25b2+\u538b\u7f29\u6587\u4ef6\u540d\u201d\u547d\u540d\u7684\u6587\u4ef6\u5939\u4e2d\uff0c\u5254\u9664\u4e86\u7a7a\u6587\u4ef6/\u6587\u4ef6\u5939</p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.checkBox_keep_extracted_on_failure.setText(QCoreApplication.translate("Form", u"\u89e3\u538b\u5931\u8d25\u65f6\u4ecd\u4fdd\u7559\u89e3\u538b\u7ed3\u679c", None))
         self.label_14.setText(QCoreApplication.translate("Form", u" \u89e3\u538b\u6210\u529f\u540e\u7684\u6e90\u6587\u4ef6\u64cd\u4f5c", None))
 #if QT_CONFIG(tooltip)
         self.radioButton_delete_origin.setToolTip(QCoreApplication.translate("Form", u"<html><head/><body><p>\u89e3\u538b\u6210\u529f\u540e\uff0c\u5220\u9664\u538b\u7f29\u6587\u4ef6</p></body></html>", None))
