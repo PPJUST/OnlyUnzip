@@ -187,9 +187,9 @@ class TemplateThread(WindowSignals, QThread):
             return True
 
         # 其他致命错误直接返回，终止后续操作
-        fatal_results = (Result7zip.WrongFiletype, Result7zip.Skip, Result7zip.Warning, Result7zip.MissingVolume,
-                         Result7zip.UnknownError, Result7zip.ErrorCommand, Result7zip.NotEnoughMemory,
-                         Result7zip.UserStopped)
+        fatal_results = (Result7zip.WrongFiletype, Result7zip.FileCorruption, Result7zip.Skip,
+                         Result7zip.Warning, Result7zip.MissingVolume, Result7zip.UnknownError,
+                         Result7zip.ErrorCommand, Result7zip.NotEnoughMemory, Result7zip.UserStopped)
         if isinstance(test_result, fatal_results):
             return test_result
         return False

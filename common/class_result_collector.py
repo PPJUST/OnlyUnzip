@@ -12,6 +12,7 @@ RESULT_TYPES = [
     (Result7zip.WrongPassword, '密码错误'),
     (Result7zip.MissingVolume, '缺失分卷'),
     (Result7zip.WrongFiletype, '文件类型错误'),
+    (Result7zip.FileCorruption, '文件损坏'),
     (Result7zip.UnknownError, '未知错误'),
     (Result7zip.ErrorCommand, '命令行错误'),
     (Result7zip.NotEnoughMemory, '磁盘空间不足'),

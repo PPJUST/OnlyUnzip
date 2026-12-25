@@ -207,6 +207,12 @@ class Result7zip:
         return_text = '错误的文件类型'
         color = [255, 99, 71]
 
+    class FileCorruption(_FatalError):
+        """文件损坏（CRC校验失败或数据错误）"""
+
+        return_text = '文件损坏'
+        color = [199, 21, 133]
+
     class UnknownError(_FatalError):
         """未知错误"""
 
@@ -301,6 +307,7 @@ TYPES_RESULT_7ZIP = Union[
     Result7zip.WrongPassword,
     Result7zip.MissingVolume,
     Result7zip.WrongFiletype,
+    Result7zip.FileCorruption,
     Result7zip.UnknownError,
     Result7zip.ErrorCommand,
     Result7zip.NotEnoughMemory,
@@ -321,6 +328,7 @@ CLASS_RESULT_7ZIP = [
     Result7zip.WrongPassword,
     Result7zip.MissingVolume,
     Result7zip.WrongFiletype,
+    Result7zip.FileCorruption,
     Result7zip.UnknownError,
     Result7zip.ErrorCommand,
     Result7zip.NotEnoughMemory,

@@ -12,6 +12,8 @@ _process_running = None
 
 _SPECIAL_PASSWORD_CHARS = ['*', ':', '<', '>', '?', '\\', '/', '|', '&', ';', '(', ')', '^', '%', '"']
 
+_CORRUPTION_ERROR_TEXTS = ('ERROR: CRC Failed', 'ERROR: Data Error : ')
+
 
 def _decode_7zip_output(data):
     """将7zip输出的字节数据解码为文本，兼容UTF-8/GBK并容忍无效字节。
@@ -181,6 +183,14 @@ def _process_7zip_with_run(command, stdin_file=None):
     return process
 
 
+def _has_corruption_error(output):
+    """判断错误输出中是否包含文件损坏的报错文本"""
+    for text in _CORRUPTION_ERROR_TEXTS:
+        if text in output:
+            return True
+    return False
+
+
 def _get_error_type_from_text(output):
     """根据7zip输出文本识别错误类型"""
     if 'Wrong password' in output:
@@ -189,6 +199,8 @@ def _get_error_type_from_text(output):
         return Result7zip.MissingVolume()
     if 'Cannot open the file as' in output:
         return Result7zip.WrongFiletype()
+    if _has_corruption_error(output):
+        return Result7zip.FileCorruption()
     return None
 
 
@@ -265,6 +277,8 @@ def _get_extract_error_type(output):
         return Result7zip.WrongFiletype(), False, False
     if re.search('No files to process', output):
         return Result7zip.NoFilesToProcess(), True, True
+    if _has_corruption_error(output):
+        return Result7zip.FileCorruption(), True, False
     return None, False, False
 
 
