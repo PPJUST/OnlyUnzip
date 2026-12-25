@@ -1,4 +1,5 @@
 import os
+import shutil
 import time
 import traceback
 
@@ -41,6 +42,7 @@ class TemplateThread(WindowSignals, QThread):
         self.extract_model: TYPES_MODEL_EXTRACT = None  # 解压模式
         self.is_break_folder: bool = False  # 解压后是否解散结果文件夹
         self.break_folder_model: TYPES_MODEL_BREAK_FOLDER = None
+        self.is_keep_extracted_on_failure: bool = False  # 解压失败时是否保留解压结果
         self.process_file_after_extract_success: bool = True  # 解压成功后的处理
         self.is_delete_file: bool = False  # 成功后删除源文件
         self.is_move_origin_file_after_success: bool = False  # 成功后移动到指定路径
@@ -101,6 +103,7 @@ class TemplateThread(WindowSignals, QThread):
         self.extract_model = self.setting.get_model_extract()
         self.is_break_folder = self.setting.get_break_folder_is_enable()
         self.break_folder_model = self.setting.get_break_folder_model()
+        self.is_keep_extracted_on_failure = self.setting.get_keep_extracted_on_failure_is_enable()
         self.is_delete_file = self.setting.get_delete_file_is_enable()
         self.is_move_origin_file_after_success = self.setting.get_move_origin_file_after_success_is_enable()
         self.path_move_origin_file_after_success = self.setting.get_move_origin_file_after_success_path()
@@ -482,6 +485,11 @@ class ThreadExtract(TemplateThread):
             final_result = fake_result
             extract_path = None
 
+        # 解压失败时，根据设置保留已解出的文件（用户主动终止时不保留）
+        if not isinstance(final_result, Result7zip.Success) and not self.is_stop_task:
+            if self.is_keep_extracted_on_failure:
+                self.keep_extracted_on_failure(filepath)
+
         return final_result, extract_path
 
     def extract_after_test_l(self, filepath: str, passwords: list):
@@ -594,6 +602,124 @@ class ThreadExtract(TemplateThread):
         if isinstance(self.break_folder_model, ModelBreakFolder.MoveFiles):
             return function_file.break_folder_files(extract_path)
         return extract_path
+
+    def _get_part_extract_to(self, filepath: str) -> str:
+        """获取实际使用的解压输出目录"""
+        if self.is_extract_to_folder and self.extract_output_path:
+            return self.extract_output_path
+        return os.path.dirname(filepath)
+
+    def keep_extracted_on_failure(self, filepath: str):
+        """解压失败时，删除空文件/空文件夹后将已解出的内容保存到“▲压缩文件名”文件夹"""
+        part_extract_to = self._get_part_extract_to(filepath)
+        temp_folder = function_7zip.get_temp_dirpath(part_extract_to)
+        if not os.path.isdir(temp_folder):
+            return None
+
+        self.StepInfo.emit('解压失败，保留解压结果中...')
+        self._delete_empty_files_and_folders(temp_folder)
+        if not os.listdir(temp_folder):
+            lzytools.file.delete(temp_folder, send_to_trash=False)
+            return None
+
+        parent_folder = os.path.dirname(temp_folder)
+        filename_origin = lzytools_archive.get_filetitle(os.path.basename(filepath))
+        dirname = f'▲{filename_origin}'
+        if lzytools.file.is_dup_filename(dirname, parent_folder):
+            dirname = lzytools.file.create_nodup_filename_standard_digital_suffix(
+                filetitle=dirname, check_dirpath=parent_folder)
+        target_folder = os.path.normpath(os.path.join(parent_folder, dirname))
+        entries = os.listdir(temp_folder)
+        only_named_folder = None
+        if len(entries) == 1:
+            only_path = os.path.join(temp_folder, entries[0])
+            if os.path.isdir(only_path) and entries[0].lower() == filename_origin.lower():
+                only_named_folder = only_path
+        try:
+            if only_named_folder:
+                # 解压结果只有一个与压缩文件同名的文件夹，直接为该文件夹添加前缀
+                self._move_temp_folder(only_named_folder, target_folder)
+                self._delete_empty_folder(temp_folder)
+            else:
+                # 存在多个文件/文件夹（或单个不同名内容），新建前缀文件夹统一存放
+                self._move_temp_folder(temp_folder, target_folder)
+        except OSError as error:
+            print('保留解压结果失败：', error)
+            traceback.print_exc()
+            return None
+        print('解压失败，已保留解压结果：', target_folder)
+        return target_folder
+
+    def _move_temp_folder(self, temp_folder: str, target_folder: str):
+        """把临时文件夹移动到目标路径，失败时重试并回退为逐个移动子项"""
+        last_error = None
+        for _ in range(3):
+            try:
+                os.rename(temp_folder, target_folder)
+                return
+            except PermissionError as error:
+                last_error = error
+                time.sleep(0.2)
+
+        # 目录整体重命名被占用时，逐个移动内部文件/文件夹
+        os.makedirs(target_folder, exist_ok=True)
+        for name in os.listdir(temp_folder):
+            source = os.path.join(temp_folder, name)
+            target = os.path.join(target_folder, name)
+            self._move_path_with_retry(source, target)
+        for _ in range(3):
+            try:
+                if os.path.isdir(temp_folder) and not os.listdir(temp_folder):
+                    os.rmdir(temp_folder)
+                return
+            except OSError as error:
+                last_error = error
+                time.sleep(0.2)
+        if last_error is not None:
+            raise last_error
+
+    @staticmethod
+    def _move_path_with_retry(source: str, target: str):
+        """移动单个文件/文件夹，遇到占用时重试"""
+        last_error = None
+        for _ in range(3):
+            try:
+                shutil.move(source, target)
+                return
+            except PermissionError as error:
+                last_error = error
+                time.sleep(0.2)
+        raise last_error
+
+    @staticmethod
+    def _delete_empty_folder(folder: str):
+        """删除指定的空文件夹，失败时重试"""
+        for _ in range(3):
+            try:
+                if os.path.isdir(folder) and not os.listdir(folder):
+                    os.rmdir(folder)
+                return
+            except OSError:
+                time.sleep(0.2)
+
+    @staticmethod
+    def _delete_empty_files_and_folders(folder: str):
+        """删除文件夹中的空文件与空文件夹（由内向外处理）"""
+        for root, dirnames, filenames in os.walk(folder, topdown=False):
+            for filename in filenames:
+                filepath = os.path.join(root, filename)
+                try:
+                    if os.path.isfile(filepath) and os.path.getsize(filepath) == 0:
+                        os.remove(filepath)
+                except OSError:
+                    pass
+            for dirname in dirnames:
+                dirpath = os.path.join(root, dirname)
+                try:
+                    if os.path.isdir(dirpath) and not os.listdir(dirpath):
+                        os.rmdir(dirpath)
+                except OSError:
+                    pass
 
     def extract(self, file, password):
         """解压操作"""

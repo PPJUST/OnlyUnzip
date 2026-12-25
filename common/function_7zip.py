@@ -371,6 +371,8 @@ def process_7zip_x(_7zip_path, file, password, cover_model, output_folder, filte
         _process_running = process
 
         error_type, is_fake_success, last_output = _read_extract_output(process, queue_sender)
+        process.stdout.close()
+        process.wait()
     finally:
         if stdin_file is not None:
             stdin_file.close()

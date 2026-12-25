@@ -40,6 +40,7 @@ class ModelSetting:
         self._write_filename = _ChildSettingWriteFilename(self.config)
         self._model_extract = _ChildSettingModelExtract(self.config)
         self._recursive_extract = _ChildSettingRecursiveExtract(self.config)
+        self._keep_extracted_on_failure = _ChildSettingKeepExtractedOnFailure(self.config)
         self._delete_file = _ChildSettingDeleteFile(self.config)
         self._move_origin_file_after_success = _ChildSettingMoveOriginFileAfterSuccess(self.config)
         self._write_filename_after_extract_success = _ChildSettingWriteFilenameAfterExtractSuccess(self.config)
@@ -167,6 +168,12 @@ class ModelSetting:
 
     def set_recursive_extract_is_enable(self, is_enable: bool):
         self._recursive_extract.set(is_enable)
+
+    def get_keep_extracted_on_failure_is_enable(self):
+        return self._keep_extracted_on_failure.read()
+
+    def set_keep_extracted_on_failure_is_enable(self, is_enable: bool):
+        self._keep_extracted_on_failure.set(is_enable)
 
     # 解压成功后的文件处理
     def get_delete_file_is_enable(self):
@@ -595,6 +602,13 @@ class _ChildSettingRecursiveExtract(_ModuleChildSettingSingleEnable):
 
     def __init__(self, config):
         super().__init__(config, section='RecursiveExtract', key='is_enable', default_value=False)
+
+
+class _ChildSettingKeepExtractedOnFailure(_ModuleChildSettingSingleEnable):
+    """设置项 解压失败时是否保留解压结果"""
+
+    def __init__(self, config):
+        super().__init__(config, section='KeepExtractedOnFailure', key='is_enable', default_value=False)
 
 
 class _ChildSettingDeleteFile(_ModuleChildSettingSingleEnable):

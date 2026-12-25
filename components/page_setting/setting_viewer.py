@@ -32,6 +32,7 @@ class SettingViewer(QWidget):
     ChangeExtractModelDirect = Signal(bool, name="修改直接解压模式")
     ChangeExtractModelSameFolder = Signal(bool, name="修改同名目录解压模式")
     ChangeRecursiveExtract = Signal(bool, name="修改递归解压")
+    ChangeKeepExtractedOnFailure = Signal(bool, name="修改解压失败时保留解压结果")
     ChangeDeleteFile = Signal(bool, name="修改解压成功后的源文件操作-删除文件")
     ChangeMoveOriginFileAfterSuccess = Signal(bool, name="修改解压成功后的源文件操作-移动到指定路径")
     ChangePathMoveOriginFileAfterSuccess = Signal(str, name="修改解压成功后的源文件操作-移动到的指定路径")
@@ -288,6 +289,10 @@ class SettingViewer(QWidget):
         """解压模式选项：完成解压任务后是否进行递归解压"""
         self.ui.checkBox_recursive_extract.setChecked(is_enable)
 
+    def set_setting_keep_extracted_on_failure(self, is_enable: bool):
+        """解压模式选项：解压失败时是否保留解压结果"""
+        self.ui.checkBox_keep_extracted_on_failure.setChecked(is_enable)
+
     def set_setting_delete_file(self, is_enable: bool):
         """解压模式选项：解压成功后删除源文件"""
         self.ui.radioButton_delete_origin.setChecked(is_enable)
@@ -457,6 +462,8 @@ class SettingViewer(QWidget):
             (self.ui.radioButton_mode2_direct_extract.toggled, self._change_extract_model),
             (self.ui.radioButton_mode2_extract_same_folder.toggled, self._change_extract_model),
             (self.ui.checkBox_recursive_extract.stateChanged, self.ChangeRecursiveExtract.emit),
+            (self.ui.checkBox_keep_extracted_on_failure.stateChanged,
+             self.ChangeKeepExtractedOnFailure.emit),
             # 解压成功后的源文件操作
             (self.ui.radioButton_delete_origin.toggled, self.ChangeDeleteFile.emit),
             (self.ui.radioButton_move_origin_file_after_success.toggled,

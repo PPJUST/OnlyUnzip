@@ -109,6 +109,7 @@ class SettingPresenter(QObject):
             (self.viewer.ChangeExtractModelDirect, self.model.set_model_extract_direct),
             (self.viewer.ChangeExtractModelSameFolder, self.model.set_model_extract_same_folder),
             (self.viewer.ChangeRecursiveExtract, self.model.set_recursive_extract_is_enable),
+            (self.viewer.ChangeKeepExtractedOnFailure, self.model.set_keep_extracted_on_failure_is_enable),
             # 解压成功后的源文件操作
             (self.viewer.ChangeDeleteFile, self.model.set_delete_file_is_enable),
             (self.viewer.ChangeMoveOriginFileAfterSuccess, self.model.set_move_origin_file_after_success_is_enable),
@@ -225,6 +226,8 @@ class SettingPresenter(QObject):
             self.model.get_insert_char_to_filename_after_success_char())
 
     def _load_extract_failure_settings(self):
+        self.viewer.set_setting_keep_extracted_on_failure(
+            self.model.get_keep_extracted_on_failure_is_enable())
         self.viewer.set_setting_is_move_origin_file_after_failure(
             self.model.get_move_origin_file_after_failure_is_enable())
         self.viewer.set_setting_path_move_origin_file_after_failure(
